@@ -1,0 +1,4575 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kosakata HSK — Kamus & Latihan HSK 1–4</title>
+
+  <!-- PWA Meta Tags & Dynamic Manifest / Icons -->
+  <meta name="theme-color" content="#06b6d4" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kosakata HSK" />
+  <link id="pwa-manifest" rel="manifest" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" />
+  <link id="pwa-favicon" rel="icon" type="image/png" />
+
+  <!-- Google Fonts: Inter & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- Firebase JS SDK Compat (App & Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            hanzi: ['"Noto Sans SC"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#07111f',
+              900: '#0d1b2e',
+              800: '#132640',
+            },
+            cyan: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#164e63',
+              950: '#083344',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    html.dark body {
+      background-color: #07111f;
+    }
+    .hanzi-font {
+      font-family: 'Noto Sans SC', 'Inter', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animasi 3D Flip Card */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    /* Glow Cyan */
+    .cyan-glow {
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.25);
+    }
+    .cyan-glow-strong {
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.42);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .speaking-pulse {
+      position: relative;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.75) !important;
+      border-color: #22d3ee !important;
+    }
+    .speaking-pulse::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 2px solid #22d3ee;
+      animation: pulseRing 1s infinite;
+      pointer-events: none;
+    }
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.35s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-[#f0f9ff] text-slate-900 dark:bg-[#07111f] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 pb-24 md:pb-10">
+
+  <!-- ELEMEN TUNGGAL HTML5 AUDIO UNTUK WEBVIEW & MOBILE BROWSER -->
+  <audio id="tts-audio" preload="none" referrerpolicy="no-referrer"></audio>
+
+  <!-- HEADER UTAMA -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0d1b2e]/95 backdrop-blur-md border-b border-cyan-200 dark:border-[#1e3a5f] shadow-sm">
+    <div class="max-w-6xl mx-auto px-2.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-1.5 sm:gap-2">
+      <!-- Brand / Logo Putih-Cyan HSK -->
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border-2 border-cyan-500 flex items-center justify-center text-cyan-600 font-black text-xs sm:text-sm tracking-tighter shadow-md shadow-cyan-500/20 shrink-0 select-none">
+          HSK
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap">
+            <h1 class="font-extrabold text-[13px] sm:text-base md:text-lg tracking-tight whitespace-nowrap text-slate-900 dark:text-white">
+              Kosakata HSK
+            </h1>
+            <span id="syncBadge" class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 shrink-0">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span id="syncText">Lokal</span>
+            </span>
+          </div>
+          <p class="text-[10px] sm:text-xs text-cyan-700 dark:text-cyan-400 font-medium truncate">
+            HSK 1–4 Mandarin • <span id="headerProgressText">0/1196 Hafal</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Kontrol Kanan: Kecepatan Suara, Install PWA, Dark/Light Mode, Admin PIN -->
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <button id="btnSpeechRate" data-action="toggle-rate" title="Kecepatan Suara Mandarin (0.7x / 1.0x / 1.2x)"
+          class="px-2 sm:px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-cyan-50 dark:bg-[#132640] hover:bg-cyan-500/20 text-slate-700 dark:text-cyan-300 border border-cyan-200 dark:border-[#1e3a5f] transition">
+          🔊 <span id="speechRateLabel">1.0x</span>
+        </button>
+
+        <button id="btnPwaInstallHeader" data-action="pwa-install-trigger" title="Pasang Aplikasi ke Layar Utama (PWA)"
+          class="px-2 sm:px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold bg-cyan-500/15 hover:bg-cyan-500 text-cyan-700 dark:text-cyan-300 hover:text-slate-950 border border-cyan-400/50 flex items-center gap-1 transition active:scale-95">
+          <span>📲</span>
+          <span class="hidden sm:inline">Install</span>
+        </button>
+
+        <button id="btnThemeToggle" data-action="toggle-theme" title="Ganti Tema Gelap/Terang"
+          class="p-1.5 sm:p-2 rounded-xl bg-cyan-50 dark:bg-[#132640] hover:bg-cyan-500/20 text-slate-700 dark:text-amber-300 border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm transition">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <button id="btnAdminLock" data-action="open-admin-gate" title="Panel Admin"
+          class="p-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs shadow-sm flex items-center gap-1 transition">
+          <span>🔒</span>
+          <span class="hidden md:inline">Admin</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar Global -->
+    <div class="w-full h-1 bg-cyan-100 dark:bg-[#132640]">
+      <div id="globalProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-cyan-500 transition-all duration-500" style="width: 0%"></div>
+    </div>
+
+    <!-- Navigasi Tab Desktop / Tablet -->
+    <nav class="hidden md:flex max-w-6xl mx-auto px-6 pt-1 gap-1">
+      <button data-action="switch-tab" data-tab="kamus" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
+        <span>📖</span> Kamus HSK
+      </button>
+      <button data-action="switch-tab" data-tab="flashcard" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
+        <span>🗂️</span> Flashcard
+      </button>
+      <button data-action="switch-tab" data-tab="kuis" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
+        <span>⚡</span> Kuis Cepat
+      </button>
+      <button data-action="switch-tab" data-tab="pasangkan" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
+        <span>🧩</span> Cocokkan
+      </button>
+      <button data-action="switch-tab" data-tab="susun" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
+        <span>🧱</span> Susun
+      </button>
+    </nav>
+  </header>
+
+  <!-- BANNER INSTALASI PWA (OTOMATIS SEMBUNYI JIKA SUDAH TERPASANG / STANDALONE) -->
+  <div id="pwaInstallBanner" class="max-w-6xl w-full mx-auto px-3 sm:px-6 pt-3">
+    <div class="bg-gradient-to-r from-[#0d1b2e] via-cyan-950/90 to-[#0d1b2e] border border-cyan-400/50 rounded-2xl p-3 sm:px-4 sm:py-3 shadow-lg cyan-glow flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-white border-2 border-cyan-400 text-cyan-600 font-black flex items-center justify-center text-xs tracking-tighter shrink-0 shadow">
+          HSK
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-extrabold text-white truncate">
+            Pasang Aplikasi Kosakata HSK (PWA)
+          </div>
+          <div class="text-[11px] text-cyan-300/90 truncate">
+            Akses 1-klik dari layar utama HP & latihan offline HSK 1–4
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnPwaInstallBanner" data-action="pwa-install-trigger"
+          class="px-3 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs shadow-md transition active:scale-95">
+          Pasang Aplikasi (PWA)
+        </button>
+        <button data-action="pwa-dismiss-banner" title="Tutup banner"
+          class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 text-xs font-bold transition">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <main id="appMain" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: KAMUS HSK 1–4 (INSTANT SEARCH + PAGINATION)        -->
+    <!-- ========================================================= -->
+    <section id="tab-kamus" class="tab-section space-y-4">
+      <div class="bg-white dark:bg-[#0d1b2e] rounded-2xl p-3 sm:p-4 border border-cyan-200 dark:border-[#1e3a5f] shadow-sm space-y-3">
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base">🔍</span>
+          <input id="searchInput" type="text"
+            placeholder="Cari Hanzi (你好), Pinyin (ni hao), atau arti Indonesia..."
+            class="w-full pl-10 pr-10 py-3 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/30 outline-none text-sm sm:text-base transition" />
+          <button id="clearSearchBtn" data-action="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyan-400 p-1 font-bold">
+            ✕
+          </button>
+        </div>
+
+        <!-- Filter Status Hafalan -->
+        <div id="statusPillsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button data-action="filter-status" data-status="all" class="status-pill px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition">
+            Semua (<span id="countAll">1196</span>)
+          </button>
+          <button data-action="filter-status" data-status="new" class="status-pill px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition">
+            🆕 Baru (<span id="countNew">0</span>)
+          </button>
+          <button data-action="filter-status" data-status="review" class="status-pill px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition">
+            🔥 Perlu Diulang (<span id="countReview">0</span>)
+          </button>
+          <button data-action="filter-status" data-status="mastered" class="status-pill px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition">
+            ✅ Sudah Hafal (<span id="countMastered">0</span>)
+          </button>
+        </div>
+
+        <!-- Filter Level HSK 1-4 -->
+        <div id="categoryPillsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Info Hasil Pencarian & Tombol Fullscreen -->
+      <div class="flex items-center justify-between px-1 gap-2">
+        <p id="kamusResultCount" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
+          Menampilkan 60 dari 1.196 kosakata
+        </p>
+        <button data-action="open-fullscreen-first" aria-label="Layar Penuh" title="Layar Penuh"
+          class="p-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-700 dark:text-cyan-300 hover:text-slate-950 border border-cyan-500/30 flex items-center justify-center shrink-0 transition active:scale-95">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+            <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+            <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Grid Kartu Kosakata -->
+      <div id="kamusGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+      <!-- Tombol Paginasi Muat Lebih Banyak (+60) -->
+      <div id="kamusLoadMoreWrap" class="hidden pt-2 text-center">
+        <button id="btnLoadMoreKamus" data-action="load-more-kamus"
+          class="px-6 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition active:scale-95">
+          Muat Lebih Banyak (+60)
+        </button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="kamusEmpty" class="hidden text-center py-12 bg-white dark:bg-[#0d1b2e] rounded-2xl border border-cyan-200 dark:border-[#1e3a5f]">
+        <div class="text-4xl mb-2">🔎</div>
+        <h3 class="font-bold text-base">Kosakata tidak ditemukan</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Coba kata kunci lain atau ubah filter level/status.</p>
+        <button data-action="reset-filters" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-extrabold">
+          Reset Semua Filter
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: FLASHCARD (SPACED REPETITION + HIDE PINYIN/HANZI)  -->
+    <!-- ========================================================= -->
+    <section id="tab-flashcard" class="tab-section hidden space-y-4 max-w-2xl mx-auto">
+      <div class="bg-white dark:bg-[#0d1b2e] rounded-2xl p-3.5 border border-cyan-200 dark:border-[#1e3a5f] shadow-sm space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Pilih Level HSK</label>
+            <select id="fcCategorySelect" class="w-full px-3 py-2 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm font-semibold outline-none focus:border-cyan-400"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Filter Kartu</label>
+            <select id="fcFilterSelect" class="w-full px-3 py-2 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm font-semibold outline-none focus:border-cyan-400">
+              <option value="all">Semua Kartu</option>
+              <option value="unmastered">Hanya Belum Hafal</option>
+              <option value="review">Perlu Diulang (🔥)</option>
+              <option value="new">Kosakata Baru (🆕)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button id="btnHidePinyin" data-action="fc-toggle-opt" data-opt="hidePinyin" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-cyan-50/70 dark:bg-[#132640] border-cyan-200 dark:border-[#1e3a5f]">
+            🙈 Sembunyikan Pinyin
+          </button>
+          <button id="btnHideHanzi" data-action="fc-toggle-opt" data-opt="hideHanzi" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-cyan-50/70 dark:bg-[#132640] border-cyan-200 dark:border-[#1e3a5f]">
+            🙈 Sembunyikan Hanzi
+          </button>
+          <button id="btnAutoAudio" data-action="fc-toggle-opt" data-opt="autoAudio" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-cyan-50/70 dark:bg-[#132640] border-cyan-200 dark:border-[#1e3a5f]">
+            🔊 Auto-Suara
+          </button>
+          <button data-action="fc-shuffle" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition ml-auto">
+            🔀 Acak
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-bold px-1">
+        <span id="fcCounterText" class="text-cyan-600 dark:text-cyan-400">Kartu 1 / 1196</span>
+        <span id="fcSessionStats" class="text-slate-500 dark:text-slate-400">Hafal Sesi Ini: 0</span>
+      </div>
+
+      <!-- Area Kartu 3D Flip -->
+      <div id="fcCardWrapper" data-action="fc-flip" class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none">
+        <div id="fcCardInner" class="relative w-full h-full transform-style-3d">
+          <!-- SISI DEPAN KARTU -->
+          <div class="absolute inset-0 backface-hidden bg-white dark:bg-[#0d1b2e] rounded-3xl border-2 border-cyan-500/40 cyan-glow p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fcFrontCategory" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">
+                HSK 1
+              </span>
+              <button data-action="fc-speak" class="w-11 h-11 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold flex items-center justify-center text-lg shadow-md transition">
+                🔊
+              </button>
+            </div>
+
+            <div class="text-center my-auto space-y-3">
+              <div id="fcFrontHanzi" class="text-5xl sm:text-6xl font-black tracking-wide text-slate-900 dark:text-white hanzi-font">
+                爱
+              </div>
+              <div id="fcFrontPinyin" class="text-xl sm:text-2xl font-semibold text-cyan-600 dark:text-cyan-400">
+                ài
+              </div>
+              <p id="fcHiddenHint" class="hidden text-xs text-slate-400 italic">
+                (Mode Latihan Aktif — Dengarkan suara atau balik kartu untuk cek)
+              </p>
+            </div>
+
+            <div class="text-center text-xs font-medium text-slate-400 dark:text-slate-500">
+              Ketuk kartu untuk melihat arti Indonesia ↻
+            </div>
+          </div>
+
+          <!-- SISI BELAKANG KARTU -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-cyan-950 via-[#0d1b2e] to-[#07111f] text-white rounded-3xl border-2 border-cyan-400 cyan-glow-strong p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span id="fcBackCategory" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/10 text-cyan-300">
+                HSK 1
+              </span>
+              <button data-action="fc-speak" class="w-11 h-11 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold flex items-center justify-center text-lg shadow-md transition">
+                🔊
+              </button>
+            </div>
+
+            <div class="text-center my-auto space-y-3">
+              <div id="fcBackMeaning" class="text-2xl sm:text-4xl font-extrabold text-white leading-snug">
+                Cinta / mencintai
+              </div>
+              <div class="pt-2 border-t border-white/10">
+                <div id="fcBackHanzi" class="text-2xl sm:text-3xl font-bold text-cyan-300 hanzi-font">爱</div>
+                <div id="fcBackPinyin" class="text-sm sm:text-base text-slate-300">ài</div>
+              </div>
+            </div>
+
+            <div class="text-center text-xs text-cyan-300/80">
+              Nilai hafalanmu di tombol bawah 👇
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Evaluasi Diri -->
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button data-action="fc-rate-forget" class="py-3.5 px-4 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-300 border border-rose-500/40 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition active:scale-95">
+          <span>❌</span> Perlu Diulang
+        </button>
+        <button data-action="fc-rate-master" class="py-3.5 px-4 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition active:scale-95">
+          <span>✅</span> Sudah Hafal
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: KUIS CEPAT (PILIHAN GANDA + AUDIO QUIZ)            -->
+    <!-- ========================================================= -->
+    <section id="tab-kuis" class="tab-section hidden max-w-2xl mx-auto space-y-4">
+      <!-- Layar Pengaturan Kuis -->
+      <div id="quizSetupCard" class="bg-white dark:bg-[#0d1b2e] rounded-3xl p-5 sm:p-6 border border-cyan-200 dark:border-[#1e3a5f] shadow-sm space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl">⚡</div>
+          <div>
+            <h2 class="font-extrabold text-lg">Kuis Cepat Kosakata HSK</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Uji penguasaan kosakata HSK 1–4</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Mode Soal Kuis</label>
+            <div class="grid grid-cols-3 gap-2" id="quizDirectionGroup">
+              <button type="button" data-action="quiz-dir" data-dir="hanzi-to-id" class="quiz-dir-btn p-3 rounded-xl border text-center text-xs font-bold transition">
+                Hanzi → Arti
+              </button>
+              <button type="button" data-action="quiz-dir" data-dir="id-to-hanzi" class="quiz-dir-btn p-3 rounded-xl border text-center text-xs font-bold transition">
+                Arti → Hanzi
+              </button>
+              <button type="button" data-action="quiz-dir" data-dir="audio-to-id" class="quiz-dir-btn p-3 rounded-xl border text-center text-xs font-bold transition">
+                Audio 🔊 → Arti
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Level HSK</label>
+              <select id="quizCategorySelect" class="w-full px-3 py-2.5 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm font-semibold outline-none"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Jumlah Soal</label>
+              <select id="quizCountSelect" class="w-full px-3 py-2.5 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm font-semibold outline-none">
+                <option value="10">10 Soal (Cepat)</option>
+                <option value="20">20 Soal (Standar)</option>
+                <option value="30">30 Soal (Intensif)</option>
+                <option value="50">50 Soal (Simulasi Ujian)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button data-action="quiz-start" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-300 hover:to-cyan-400 text-slate-950 font-extrabold text-base shadow-lg shadow-cyan-500/25 transition">
+          Mulai Kuis Sekarang 🚀
+        </button>
+      </div>
+
+      <!-- Layar Kuis Berjalan -->
+      <div id="quizPlayCard" class="hidden bg-white dark:bg-[#0d1b2e] rounded-3xl p-5 sm:p-6 border border-cyan-200 dark:border-[#1e3a5f] shadow-sm space-y-5">
+        <div class="flex items-center justify-between">
+          <span id="quizProgressLabel" class="text-xs font-extrabold text-cyan-600 dark:text-cyan-400">Soal 1 / 10</span>
+          <div class="flex items-center gap-2">
+            <span id="quizStreakBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-500">🔥 3x Combo!</span>
+            <span id="quizScoreLabel" class="text-xs font-bold text-slate-500">Skor: 0</span>
+          </div>
+        </div>
+
+        <div class="bg-cyan-50/70 dark:bg-[#132640] rounded-2xl p-6 text-center space-y-2 border border-cyan-200 dark:border-[#1e3a5f]">
+          <div id="quizPromptHint" class="text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+            Pilih arti yang tepat
+          </div>
+          <div id="quizPromptMain" class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white hanzi-font py-2">
+            爱
+          </div>
+          <div id="quizPromptSub" class="text-sm font-medium text-slate-500 dark:text-slate-400">
+            ài
+          </div>
+          <button id="quizSpeakBtn" data-action="quiz-speak" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-xs font-bold transition">
+            <span>🔊</span> Putar Suara
+          </button>
+        </div>
+
+        <div id="quizOptionsGrid" class="grid grid-cols-1 gap-2.5"></div>
+      </div>
+
+      <!-- Layar Hasil Kuis -->
+      <div id="quizResultCard" class="hidden bg-white dark:bg-[#0d1b2e] rounded-3xl p-6 border border-cyan-200 dark:border-[#1e3a5f] text-center space-y-4">
+        <div class="text-5xl">🏆</div>
+        <h2 class="text-2xl font-black">Kuis Selesai!</h2>
+        <div class="inline-block px-6 py-3 rounded-2xl bg-cyan-500/15 border border-cyan-500/30">
+          <div id="quizFinalScore" class="text-3xl font-black text-cyan-400">8 / 10</div>
+          <div id="quizFinalPercent" class="text-xs font-bold text-slate-500 dark:text-slate-400">Akurasi 80%</div>
+        </div>
+        <div id="quizWrongList" class="text-left space-y-2 max-h-60 overflow-y-auto pt-2"></div>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button id="btnRetryWrong" data-action="quiz-retry-wrong" class="hidden flex-1 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition">
+            🔁 Ulangi Soal Salah
+          </button>
+          <button data-action="quiz-reset" class="flex-1 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition">
+            Kuis Baru
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: PASANGKAN KARTU (MATCHING GRID GAME)               -->
+    <!-- ========================================================= -->
+    <section id="tab-pasangkan" class="tab-section hidden max-w-3xl mx-auto space-y-4">
+      <div class="bg-white dark:bg-[#0d1b2e] rounded-2xl p-3.5 border border-cyan-200 dark:border-[#1e3a5f] flex flex-wrap items-center justify-between gap-3">
+        <select id="matchCategorySelect" class="px-3 py-2 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm font-bold outline-none"></select>
+
+        <div class="flex items-center gap-3 text-xs sm:text-sm font-extrabold">
+          <span class="text-cyan-600 dark:text-cyan-400">⏱️ <span id="matchTimer">00:00</span></span>
+          <span class="text-slate-600 dark:text-slate-300">✅ <span id="matchSolvedCount">0</span>/6</span>
+          <button data-action="match-new" class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition">
+            Main Lagi
+          </button>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-slate-500 dark:text-slate-400">
+        Ketuk 1 kartu <strong>Hanzi</strong> dan 1 kartu <strong>Terjemahan</strong> yang cocok!
+      </p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div id="matchHanziCol" class="space-y-2.5"></div>
+        <div id="matchMeaningCol" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: SUSUN KATA (CHARACTER BUILDER ACTIVE RECALL)       -->
+    <!-- ========================================================= -->
+    <section id="tab-susun" class="tab-section hidden max-w-2xl mx-auto space-y-4">
+      <div class="bg-white dark:bg-[#0d1b2e] rounded-2xl p-3.5 border border-cyan-200 dark:border-[#1e3a5f] flex items-center justify-between gap-2">
+        <select id="buildCategorySelect" class="px-3 py-2 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm font-bold outline-none max-w-[65%]"></select>
+        <div class="text-xs font-extrabold text-cyan-600 dark:text-cyan-400">
+          Benar: <span id="buildScoreText">0</span>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#0d1b2e] rounded-3xl p-6 border border-cyan-200 dark:border-[#1e3a5f] shadow-sm space-y-5 text-center">
+        <div class="flex items-center justify-between">
+          <span id="buildCatBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">
+            HSK 1
+          </span>
+          <button data-action="build-speak" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-700 dark:text-cyan-300 text-xs font-bold">
+            🔊 Petunjuk Suara
+          </button>
+        </div>
+
+        <div class="space-y-1">
+          <p class="text-xs text-slate-400 uppercase font-bold">Susun Hanzi untuk istilah:</p>
+          <h3 id="buildTargetMeaning" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+            Terima kasih
+          </h3>
+          <p id="buildPinyinHint" class="text-xs text-cyan-600 dark:text-cyan-400 font-semibold"></p>
+        </div>
+
+        <div id="buildAnswerSlots" class="min-h-[68px] p-3 rounded-2xl bg-cyan-50/70 dark:bg-[#132640] border-2 border-dashed border-cyan-500/40 flex items-center justify-center gap-2 flex-wrap">
+          <span class="text-xs text-slate-400">Ketuk karakter di bawah untuk menyusun...</span>
+        </div>
+
+        <div id="buildCharPool" class="flex items-center justify-center gap-2.5 flex-wrap pt-2"></div>
+
+        <div class="flex items-center justify-center gap-2 pt-2">
+          <button data-action="build-backspace" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-[#132640] text-xs font-bold">
+            ⌫ Hapus
+          </button>
+          <button data-action="build-clear" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-[#132640] text-xs font-bold">
+            ↺ Reset
+          </button>
+          <button data-action="build-next" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 text-xs font-bold">
+            Lewati ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- STICKY BOTTOM NAVIGATION (KHUSUS MOBILE & TABLET)         -->
+  <!-- ========================================================= -->
+  <nav id="mobileNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0d1b2e]/95 backdrop-blur-md border-t border-cyan-200 dark:border-[#1e3a5f] px-1 py-1.5 grid grid-cols-5 gap-1">
+    <button data-action="switch-tab" data-tab="kamus" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold transition">
+      <span class="text-lg leading-none mb-0.5">📖</span>
+      <span>Kamus</span>
+    </button>
+    <button data-action="switch-tab" data-tab="flashcard" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold transition">
+      <span class="text-lg leading-none mb-0.5">🗂️</span>
+      <span>Flashcard</span>
+    </button>
+    <button data-action="switch-tab" data-tab="kuis" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold transition">
+      <span class="text-lg leading-none mb-0.5">⚡</span>
+      <span>Kuis</span>
+    </button>
+    <button data-action="switch-tab" data-tab="pasangkan" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold transition">
+      <span class="text-lg leading-none mb-0.5">🧩</span>
+      <span>Cocokkan</span>
+    </button>
+    <button data-action="switch-tab" data-tab="susun" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold transition">
+      <span class="text-lg leading-none mb-0.5">🧱</span>
+      <span>Susun</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- MODAL FULL-SCREEN KARTU KOSAKATA                          -->
+  <!-- ========================================================= -->
+  <div id="fullScreenModal" class="hidden fixed inset-0 z-50 bg-[#07111f]/98 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8 text-white">
+    <div class="flex items-center justify-between max-w-3xl w-full mx-auto">
+      <span id="fsCategoryBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+        HSK 1
+      </span>
+      <button data-action="fs-close" class="px-4 py-2 rounded-xl bg-[#132640] hover:bg-slate-800 text-sm font-bold text-slate-200 border border-[#1e3a5f]">
+        ✕ Tutup
+      </button>
+    </div>
+
+    <div class="max-w-3xl w-full mx-auto my-auto bg-gradient-to-b from-[#0d1b2e] to-cyan-950/60 border-2 border-cyan-400 rounded-3xl p-6 sm:p-10 text-center space-y-5 cyan-glow-strong">
+      <div id="fsHanzi" class="text-5xl sm:text-7xl font-black text-white hanzi-font leading-tight select-all">
+        爱
+      </div>
+
+      <div id="fsPinyin" class="text-2xl sm:text-4xl font-bold text-cyan-300">
+        ài
+      </div>
+
+      <div class="h-px bg-cyan-500/30 w-2/3 mx-auto"></div>
+
+      <div id="fsMeaning" class="text-xl sm:text-3xl font-extrabold text-slate-100">
+        Cinta / mencintai
+      </div>
+
+      <div class="pt-2">
+        <button id="fsSpeakBtn" data-action="fs-speak" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-lg shadow-xl shadow-cyan-500/30 inline-flex items-center justify-center gap-3 transition active:scale-95">
+          <span class="text-2xl">🔊</span>
+          <span>Putar Suara Mandarin</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-3xl w-full mx-auto grid grid-cols-2 gap-3">
+      <button data-action="fs-prev" class="py-3.5 rounded-2xl bg-[#132640] hover:bg-slate-800 border border-[#1e3a5f] font-bold text-sm">
+        ⬅ Sebelumnya
+      </button>
+      <button data-action="fs-next" class="py-3.5 rounded-2xl bg-[#132640] hover:bg-slate-800 border border-[#1e3a5f] font-bold text-sm">
+        Berikutnya ➡
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL ADMIN PIN & PANEL MANAJEMEN KOSAKATA                -->
+  <!-- ========================================================= -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-[#07111f]/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0d1b2e] border border-cyan-200 dark:border-[#1e3a5f] rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl mx-auto">🔒</div>
+        <h3 class="font-extrabold text-lg">Akses Admin</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Masukkan PIN untuk membuka panel pengaturan</p>
+      </div>
+
+      <input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••"
+        class="w-full text-center text-lg tracking-widest font-black py-3 rounded-2xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] focus:border-cyan-400 outline-none" />
+
+      <div class="grid grid-cols-2 gap-2">
+        <button data-action="close-pin-modal" class="py-2.5 rounded-xl bg-slate-200 dark:bg-[#132640] font-bold text-xs">Batal</button>
+        <button data-action="verify-pin" class="py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminPanelModal" class="hidden fixed inset-0 z-50 bg-[#07111f]/90 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-3xl mx-auto bg-white dark:bg-[#0d1b2e] border border-cyan-200 dark:border-[#1e3a5f] rounded-3xl p-5 sm:p-6 space-y-5 shadow-2xl my-4">
+      <div class="flex items-center justify-between border-b border-cyan-200 dark:border-[#1e3a5f] pb-3">
+        <div>
+          <h2 class="font-black text-lg text-cyan-600 dark:text-cyan-400">🛠️ Panel Admin Kosakata HSK</h2>
+          <p class="text-xs text-slate-500">Tambah, edit, hapus kosakata & sinkronisasi Firestore</p>
+        </div>
+        <button data-action="close-admin-panel" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-[#132640] text-xs font-bold">✕ Tutup</button>
+      </div>
+
+      <!-- 3 Tab Panel Admin -->
+      <div class="grid grid-cols-3 gap-1.5 bg-cyan-50 dark:bg-[#132640] p-1.5 rounded-2xl">
+        <button type="button" data-action="admin-subtab" data-subtab="form" id="adminTabBtnForm"
+          class="py-2 px-2 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 shadow-sm transition">
+          ➕ Tambah / Edit
+        </button>
+        <button type="button" data-action="admin-subtab" data-subtab="list" id="adminTabBtnList"
+          class="py-2 px-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition">
+          📋 Kelola Daftar
+        </button>
+        <button type="button" data-action="admin-subtab" data-subtab="cloud" id="adminTabBtnCloud"
+          class="py-2 px-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition">
+          ☁️ Cloud & Backup
+        </button>
+      </div>
+
+      <!-- TAB ADMIN 1: TAMBAH / EDIT KOSAKATA -->
+      <div id="adminSubTabForm" class="space-y-4">
+        <form id="vocabForm" class="bg-cyan-50/60 dark:bg-[#132640]/70 p-4 rounded-2xl border border-cyan-200 dark:border-[#1e3a5f] space-y-3">
+          <input type="hidden" id="editItemId" value="" />
+          <div class="flex items-center justify-between">
+            <h3 id="formModeTitle" class="font-extrabold text-sm">➕ Tambah Kosakata Baru</h3>
+            <button type="button" id="btnCancelEdit" data-action="admin-cancel-edit" class="hidden text-xs text-rose-400 font-bold">Batal Edit</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold mb-1">Hanzi (Mandarin) *</label>
+              <input id="inputHanzi" type="text" required placeholder="Contoh: 学习"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#07111f] border border-cyan-200 dark:border-[#1e3a5f] text-sm hanzi-font outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">Pinyin (dengan nada) *</label>
+              <input id="inputPinyin" type="text" required placeholder="Contoh: xué xí"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#07111f] border border-cyan-200 dark:border-[#1e3a5f] text-sm outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">Arti Indonesia *</label>
+              <input id="inputMeaning" type="text" required placeholder="Contoh: Belajar"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#07111f] border border-cyan-200 dark:border-[#1e3a5f] text-sm outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">Level HSK *</label>
+              <select id="inputCategory" required
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#07111f] border border-cyan-200 dark:border-[#1e3a5f] text-sm outline-none focus:border-cyan-400"></select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm shadow-md transition">
+            💾 Simpan Kosakata
+          </button>
+        </form>
+      </div>
+
+      <!-- TAB ADMIN 2: KELOLA DAFTAR KOSAKATA -->
+      <div id="adminSubTabList" class="hidden space-y-3">
+        <input id="adminSearchInput" type="text" placeholder="Cari kosakata HSK untuk diedit / dihapus..."
+          class="w-full px-3.5 py-2.5 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs outline-none focus:border-cyan-400" />
+        <div id="adminVocabList" class="max-h-80 overflow-y-auto divide-y divide-cyan-200 dark:divide-[#1e3a5f] border border-cyan-200 dark:border-[#1e3a5f] rounded-2xl"></div>
+      </div>
+
+      <!-- TAB ADMIN 3: CLOUD & BACKUP -->
+      <div id="adminSubTabCloud" class="hidden space-y-4">
+        <div class="bg-cyan-50/60 dark:bg-[#132640]/70 p-4 rounded-2xl border border-cyan-200 dark:border-[#1e3a5f] space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-sm text-cyan-600 dark:text-cyan-400">☁️ Koneksi Firebase Firestore</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Sinkronisasi real-time ke seluruh perangkat</p>
+            </div>
+            <span id="adminCloudStatusPill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+              ● Lokal
+            </span>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Tempel Konfigurasi Firebase (`firebaseConfig`)</label>
+            <textarea id="firebaseConfigInput" rows="5"
+              placeholder='Tempel objek JSON atau const firebaseConfig = { apiKey: "...", projectId: "...", ... };'
+              class="w-full p-3 rounded-xl bg-white dark:bg-[#07111f] border border-cyan-200 dark:border-[#1e3a5f] text-xs font-mono outline-none focus:border-cyan-400"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" data-action="admin-save-firebase"
+              class="py-2.5 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs shadow-sm transition">
+              🔗 Hubungkan Firestore
+            </button>
+            <button type="button" data-action="admin-reset-firebase"
+              class="py-2.5 px-3 rounded-xl bg-slate-200 dark:bg-[#07111f] hover:bg-rose-500/20 text-slate-700 dark:text-rose-300 border border-cyan-200 dark:border-[#1e3a5f] font-bold text-xs transition">
+              🔌 Putuskan Koneksi Cloud
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-cyan-200 dark:border-[#1e3a5f]">
+            <button type="button" id="btnUploadBatchFirestore" data-action="admin-upload-batch"
+              class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-2 transition">
+              <span>⬆️</span>
+              <span>Upload Seluruh Kosakata HSK ke Firestore</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Keamanan PIN Admin -->
+        <div class="bg-cyan-50/60 dark:bg-[#132640]/70 p-4 rounded-2xl border border-cyan-200 dark:border-[#1e3a5f] space-y-2.5">
+          <h3 class="font-extrabold text-sm">🔐 Ubah PIN Admin</h3>
+          <div class="flex items-center gap-2">
+            <input id="newPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN baru (min. 4 angka)"
+              class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#07111f] border border-cyan-200 dark:border-[#1e3a5f] text-xs outline-none focus:border-cyan-400" />
+            <button type="button" data-action="admin-change-pin"
+              class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-extrabold transition">
+              Simpan PIN
+            </button>
+          </div>
+        </div>
+
+        <!-- Export / Import & Reset Data Lokal -->
+        <div class="bg-cyan-50/60 dark:bg-[#132640]/70 p-4 rounded-2xl border border-cyan-200 dark:border-[#1e3a5f] space-y-2.5">
+          <h3 class="font-extrabold text-sm">📦 Backup, PWA Offline & Pemulihan Data</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-action="pwa-download-sw" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold shadow-sm">
+              ⚙️ Download sw.js (PWA Offline)
+            </button>
+            <button type="button" data-action="admin-export-json" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">
+              📥 Export JSON
+            </button>
+            <button type="button" data-action="admin-import-json-btn" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">
+              📤 Import JSON
+            </button>
+            <input type="file" id="importJsonFileInput" accept=".json,application/json" class="hidden" />
+            <button type="button" data-action="admin-export-csv" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+              📥 Export CSV
+            </button>
+            <button type="button" data-action="admin-reset-default" class="px-3.5 py-2 rounded-xl bg-rose-600/85 hover:bg-rose-600 text-white text-xs font-bold">
+              ↺ Reset Bawaan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL PANDUAN INSTALASI PWA (MULTI-PLATFORM GUIDE)        -->
+  <!-- ========================================================= -->
+  <div id="pwa-modal" class="hidden fixed inset-0 z-50 bg-[#07111f]/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0d1b2e] border-2 border-cyan-400/60 rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl cyan-glow">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-white border-2 border-cyan-500 text-cyan-600 font-black text-sm tracking-tighter flex items-center justify-center shadow-md shrink-0">
+            HSK
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">Pasang Aplikasi (PWA)</h3>
+            <p id="pwaPlatformBadge" class="text-[11px] font-bold text-cyan-600 dark:text-cyan-400">
+              Tambahkan Kosakata HSK ke Layar Utama
+            </p>
+          </div>
+        </div>
+        <button data-action="pwa-close-modal" class="p-2 rounded-xl bg-slate-200 dark:bg-[#132640] text-xs font-bold">✕</button>
+      </div>
+
+      <div id="pwaGuideSteps" class="bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+      </div>
+
+      <div class="bg-cyan-500/10 border border-cyan-500/30 rounded-2xl p-3.5 space-y-2">
+        <div class="text-xs font-extrabold text-cyan-700 dark:text-cyan-300">
+          💡 Hosting di GitHub Pages / Netlify?
+        </div>
+        <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+          Unduh file <code class="px-1 py-0.5 rounded bg-black/20 font-mono">sw.js</code> di bawah dan letakkan satu folder dengan <code class="px-1 py-0.5 rounded bg-black/20 font-mono">index.html</code> agar tombol Install 1-klik & mode Offline penuh aktif otomatis.
+        </p>
+        <button type="button" data-action="pwa-download-sw"
+          class="w-full py-2.5 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
+          <span>⬇️</span>
+          <span>Download sw.js (Service Worker Offline)</span>
+        </button>
+      </div>
+
+      <button type="button" data-action="pwa-close-modal"
+        class="w-full py-2.5 rounded-xl bg-slate-200 dark:bg-[#132640] hover:bg-cyan-500/20 font-bold text-xs transition">
+        Mengerti
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION SCRIPT (STANDARD SYNCHRONOUS UMD COMPAT)      -->
+  <!-- ========================================================= -->
+  <script>
+    // =========================================================================
+    // 0. KONFIGURASI DEFAULT FIREBASE FIRESTORE & ADMIN PIN
+    // =========================================================================
+    const DEFAULT_FIREBASE_CONFIG = null;
+    const DEFAULT_ADMIN_PIN = '1234';
+    const FIRESTORE_COLLECTION = 'hsk_vocab_1_4';
+
+    // =========================================================================
+    // 1. DATASET LENGKAP HSK 1–4 (1.196 KOSAKATA + TERJEMAHAN BAHASA INDONESIA)
+    // =========================================================================
+    const HSK_DATA_PACKS = [
+      {
+        category: "HSK 1",
+        raw: `
+爱|ài|Cinta / mencintai
+八|bā|Delapan (8)
+爸爸|bà ba|Ayah
+杯子|bēi zi|Gelas / cangkir
+北京|běi jīng|Beijing
+本|běn|Jilid / buku (kata bantu bilangan)
+不客气|bú kè qi|Sama-sama / jangan sungkan
+不|bù|Tidak / bukan
+菜|cài|Sayur / masakan / hidangan
+茶|chá|Teh
+吃|chī|Makan
+出租车|chū zū chē|Taksi
+打电话|dǎ diàn huà|Menelepon
+大|dà|Besar
+的|de|Milik / kepunyaan (partikel)
+点|diǎn|Jam / pukul / titik / memesan
+电脑|diàn nǎo|Komputer
+电视|diàn shì|Televisi
+电影|diàn yǐng|Film
+东西|dōng xi|Barang / benda
+都|dōu|Semua / semuanya
+读|dú|Membaca
+对不起|duì bu qǐ|Maaf
+多|duō|Banyak
+多少|duō shǎo|Berapa banyak / berapa
+儿子|ér zi|Anak laki-laki
+二|èr|Dua (2)
+饭店|fàn diàn|Restoran / hotel
+飞机|fēi jī|Pesawat terbang
+分钟|fēn zhōng|Menit
+高兴|gāo xìng|Senang / gembira
+个|gè|Buah / orang (kata bantu bilangan)
+工作|gōng zuò|Bekerja / pekerjaan
+狗|gǒu|Anjing
+汉语|hàn yǔ|Bahasa Mandarin
+好|hǎo|Baik / bagus
+号|hào|Tanggal / nomor
+喝|hē|Minum
+和|hé|Dan / dengan
+很|hěn|Sangat
+后面|hòu miàn|Belakang / di belakang
+回|huí|Pulang / kembali
+会|huì|Bisa / mampu / akan
+几|jǐ|Berapa (jumlah sedikit)
+家|jiā|Rumah / keluarga
+叫|jiào|Bernama / memanggil
+今天|jīn tiān|Hari ini
+九|jiǔ|Sembilan (9)
+开|kāi|Membuka / menyetir / menyalakan
+看|kàn|Melihat / membaca / menonton
+看见|kàn jiàn|Terlihat / melihat
+块|kuài|Yuan (satuan mata uang) / potong
+来|lái|Datang
+老师|lǎo shī|Guru
+了|le|Sudah (partikel perubahan/lampau)
+冷|lěng|Dingin
+里|lǐ|Di dalam / dalam
+六|liù|Enam (6)
+吗|ma|Apakah (partikel tanya)
+妈妈|mā ma|Ibu
+买|mǎi|Membeli
+猫|māo|Kucing
+没关系|méi guān xi|Tidak apa-apa
+没有|méi yǒu|Tidak ada / tidak punya
+米饭|mǐ fàn|Nasi putih
+名字|míng zi|Nama
+明天|míng tiān|Besok
+哪|nǎ|Mana / yang mana
+哪儿|nǎ er|Di mana
+呢|ne|Bagaimana dengan... / sedang (partikel)
+能|néng|Bisa / dapat / sanggup
+你|nǐ|Kamu / Anda
+年|nián|Tahun
+女儿|nǚ ér|Anak perempuan
+朋友|péng you|Teman
+漂亮|piào liang|Cantik / indah
+苹果|píng guǒ|Apel
+七|qī|Tujuh (7)
+前面|qián miàn|Depan / di depan
+钱|qián|Uang
+请|qǐng|Silakan / mohon / mengundang
+去|qù|Pergi
+热|rè|Panas
+人|rén|Orang / manusia
+认识|rèn shi|Kenal / mengenal
+三|sān|Tiga (3)
+商店|shāng diàn|Toko
+上|shàng|Atas / naik / masuk (kelas/kerja)
+上午|shàng wǔ|Pagi hari (menjelang siang)
+少|shǎo|Sedikit
+谁|shéi|Siapa
+什么|shén me|Apa
+十|shí|Sepuluh (10)
+时候|shí hou|Waktu / saat / ketika
+是|shì|Adalah / ya
+书|shū|Buku
+水|shuǐ|Air
+水果|shuǐguǒ|Buah-buahan
+睡觉|shuì jiào|Tidur
+说|shuō|Berbicara / berkata
+四|sì|Empat (4)
+岁|suì|Tahun (umur)
+他|tā|Dia (laki-laki)
+她|tā|Dia (perempuan)
+太|tài|Terlalu
+天气|tiān qì|Cuaca
+听|tīng|Mendengar / mendengarkan
+同学|tóng xué|Teman sekelas
+喂|wèi|Halo (saat menelepon)
+我|wǒ|Saya / aku
+我们|wǒ men|Kami / kita
+五|wǔ|Lima (5)
+喜欢|xǐ huan|Suka / menyukai
+下|xià|Bawah / turun / berikutnya
+下午|xià wǔ|Sore hari / siang hari
+下雨|xià yǔ|Turun hujan
+先生|xiān sheng|Tuan / Bapak / suami
+现在|xiàn zài|Sekarang
+想|xiǎng|Ingin / berpikir / merindukan
+小|xiǎo|Kecil
+小姐|xiǎo jie|Nona / Mbak
+些|xiē|Beberapa
+写|xiě|Menulis
+谢谢|xiè xie|Terima kasih
+星期|xīng qī|Minggu / hari dalam seminggu
+学生|xué sheng|Murid / pelajar
+学习|xué xí|Belajar
+学校|xué xiào|Sekolah
+一|yī|Satu (1)
+一点儿|yī diǎn er|Sedikit
+医生|yī shēng|Dokter
+医院|yī yuàn|Rumah sakit
+衣服|yī fu|Pakaian / baju
+椅子|yǐ zi|Kursi
+有|yǒu|Ada / mempunyai
+月|yuè|Bulan
+再见|zài jiàn|Sampai jumpa
+在|zài|Di / berada di / sedang
+怎么|zěn me|Bagaimana
+怎么样|zěn me yàng|Bagaimana kabarnya / bagaimana
+这|zhè|Ini
+中国|zhōng guó|Tiongkok / China
+中午|zhōng wǔ|Siang hari (tengah hari)
+住|zhù|Tinggal / menetap
+桌子|zhuō zi|Meja
+字|zì|Huruf / karakter tulisan
+昨天|zuó tiān|Kemarin
+做|zuò|Melakukan / membuat
+坐|zuò|Duduk / naik (kendaraan)
+那|nà|Itu
+        `
+      },
+      {
+        category: "HSK 2",
+        raw: `
+吧|bā|Ya / lah (partikel ajakan/saran)
+白|bái|Putih
+百|bǎi|Ratus (100)
+帮助|bāng zhù|Membantu / pertolongan
+报纸|bào zhǐ|Koran / surat kabar
+比|bǐ|Dibandingkan / daripada
+别|bié|Jangan
+宾馆|bīn guǎn|Hotel / penginapan
+长|cháng|Panjang
+唱歌|chàng gē|Bernyanyi
+出|chū|Keluar
+穿|chuān|Memakai (pakaian/sepatu)
+次|cì|Kali (frekuensi)
+从|cóng|Dari
+错|cuò|Salah / keliru
+打篮球|dǎ lán qiú|Bermain bola basket
+大家|dà jiā|Semua orang / semuanya
+到|dào|Tiba / sampai
+得|de|Partikel pelengkap derajat/cara
+等|děng|Menunggu
+弟弟|dì di|Adik laki-laki
+第一|dì yī|Pertama
+懂|dǒng|Mengerti / paham
+对|duì|Benar / tepat / terhadap
+房间|fáng jiān|Kamar / ruangan
+非常|fēi cháng|Sangat / luar biasa
+服务员|fú wù yuán|Pelayan / pramusaji
+高|gāo|Tinggi
+告诉|gào su|Memberi tahu
+哥哥|gē ge|Kakak laki-laki
+给|gěi|Memberi / kepada / untuk
+公共汽车|gōng gòng qì chē|Bus umum
+公司|gōng sī|Perusahaan
+贵|guì|Mahal
+过|guo|Pernah (partikel pengalaman)
+孩子|hái zi|Anak
+还|hái|Masih / juga
+好吃|hǎo chī|Enak / lezat
+黑|hēi|Hitam
+红|hóng|Merah
+火车站|huǒ chē zhàn|Stasiun kereta api
+机场|jī chǎng|Bandara
+鸡蛋|jī dàn|Telur ayam
+件|jiàn|Potong / helai (kata bantu bilangan)
+教室|jiào shì|Ruang kelas
+姐姐|jiě jie|Kakak perempuan
+介绍|jiè shào|Memperkenalkan
+近|jìn|Dekat
+进|jìn|Masuk
+就|jiù|Langsung / segera / saja
+觉得|jué de|Merasa / berpendapat
+咖啡|kā fēi|Kopi
+开始|kāi shǐ|Mulai / memulai
+考试|kǎo shì|Ujian
+可能|kě néng|Mungkin / kemungkinan
+可以|kě yǐ|Boleh / bisa
+课|kè|Pelajaran / kelas
+快|kuài|Cepat
+快乐|kuài lè|Bahagia / gembira
+累|lèi|Lelah / capek
+离|lí|Berjarak dari / dari
+两|liǎng|Dua (untuk jumlah/satuan)
+零|líng|Nol (0)
+路|lù|Jalan
+旅游|lǚ yóu|Berwisata / jalan-jalan
+卖|mài|Menjual
+慢|màn|Lambat / pelan
+忙|máng|Sibuk
+每|měi|Setiap
+妹妹|mèi mei|Adik perempuan
+面条|miàn tiáo|Mie
+男|nán|Laki-laki / pria
+您|nín|Anda (bentuk sopan)
+牛奶|niú nǎi|Susu sapi
+女|nǚ|Perempuan / wanita
+旁边|páng biān|Di samping / sebelah
+跑步|pǎo bù|Berlari / jogging
+便宜|pián yi|Murah
+票|piào|Tiket
+妻子|qī zi|Istri
+起床|qǐ chuáng|Bangun tidur
+千|qiān|Ribu (1.000)
+铅笔|qiān bǐ|Pensil
+晴|qíng|Cerah
+去年|qù nián|Tahun lalu
+让|ràng|Menyuruh / membiarkan
+日|rì|Hari / tanggal / matahari
+上班|shàng bān|Masuk kerja / bekerja
+身体|shēn tǐ|Tubuh / kesehatan
+生病|shēng bìng|Sakit
+生日|shēng rì|Hari ulang tahun
+时间|shí jiān|Waktu
+事情|shì qing|Urusan / hal / kejadian
+手表|shǒu biǎo|Jam tangan
+手机|shǒu jī|Ponsel / HP
+说话|shuō huà|Berbicara / mengobrol
+送|sòng|Mengantar / menghadiahkan
+虽然...但是...|suī rán ...dàn shì ...|Walaupun... tetapi...
+它|tā|Ia / dia (benda/hewan)
+踢足球|tī zú qiú|Bermain sepak bola
+题|tí|Soal / pertanyaan
+跳舞|tiào wǔ|Menari
+外|wài|Luar / di luar
+完|wán|Selesai / habis
+玩|wán|Bermain / berekreasi
+晚上|wǎn shang|Malam hari
+往|wǎng|Ke arah / menuju
+为什么|wèi shén me|Mengapa / kenapa
+问|wèn|Bertanya
+问题|wèn tí|Pertanyaan / masalah
+希望|xī wàng|Berharap / harapan
+西瓜|xī guā|Semangka
+洗|xǐ|Mencuci
+小时|xiǎo shí|Jam (durasi waktu)
+笑|xiào|Tertawa / tersenyum
+新|xīn|Baru
+姓|xìng|Nama marga / bermarga
+休息|xiū xi|Beristirahat
+雪|xuě|Salju
+颜色|yán sè|Warna
+眼睛|yǎn jing|Mata
+羊肉|yáng ròu|Daging kambing/domba
+药|yào|Obat
+要|yào|Ingin / mau / harus / akan
+也|yě|Juga
+一下|yī xià|Sebentar / sekali
+已经|yǐ jīng|Sudah
+一起|yī qǐ|Bersama-sama
+意思|yì si|Arti / makna / maksud
+因为...所以...|yīn wèi ...suǒ yǐ|Karena... maka...
+阴|yīn|Mendung
+游泳|yóu yǒng|Berenang
+右边|yòu bian|Sebelah kanan
+鱼|yú|Ikan
+远|yuǎn|Jauh
+运动|yùn dòng|Berolahraga / olahraga
+再|zài|Lagi / kembali
+早上|zǎo shang|Pagi hari
+丈夫|zhàng fu|Suami
+找|zhǎo|Mencari
+着|zhe|Sedang berlangsung (partikel)
+真|zhēn|Sungguh / benar-benar
+正在|zhèng zài|Sedang
+知道|zhī dào|Tahu / mengetahui
+准备|zhǔn bèi|Bersiap-siap / persiapan
+走|zǒu|Berjalan / pergi
+最|zuì|Paling
+左边|zuǒ bian|Sebelah kiri
+门|mén|Pintu
+        `
+      },
+      {
+        category: "HSK 3",
+        raw: `
+啊|a|Ah / wah (partikel seru)
+阿姨|ā yí|Bibi / tante
+矮|ǎi|Pendek (tinggi badan)
+爱好|ài hào|Hobi / kegemaran
+安静|ān jìng|Tenang / sunyi
+把|bǎ|Memegang / partikel objek
+搬|bān|Memindahkan / pindah
+班|bān|Kelas / shift kerja
+办法|bàn fǎ|Cara / solusi
+办公室|bàn gōng shì|Kantor / ruang kerja
+半|bàn|Setengah
+帮忙|bāng máng|Membantu / menolong
+包|bāo|Tas / membungkus
+饱|bǎo|Kenyang
+北方|běi fāng|Utara / wilayah utara
+被|bèi|Oleh (partikel pasif)
+鼻子|bí zi|Hidung
+比较|bǐ jiào|Agak / relatif / membandingkan
+比赛|bǐ sài|Pertandingan / lomba
+笔记本|bǐ jì běn|Buku catatan / laptop
+必须|bì xū|Harus / wajib
+变化|biàn huà|Perubahan
+别人|bié rén|Orang lain
+冰箱|bīng xiāng|Kulkas / lemari es
+不但...而且...|bù dàn ...ér qiě ...|Tidak hanya... tetapi juga...
+菜单|cài dān|Daftar menu
+参加|cān jiā|Ikut serta / berpartisipasi
+草|cǎo|Rumput
+层|céng|Lantai / tingkat / lapisan
+差|chà|Kurang / buruk / selisih
+超市|chāo shì|Supermarket / pasar swalayan
+衬衫|chèn shān|Kemeja
+城市|chéng shì|Kota
+成绩|chéng jì|Nilai / prestasi
+迟到|chí dào|Terlambat
+除了|chú le|Selain / kecuali
+船|chuán|Kapal / perahu
+春|chūn|Musim semi
+词典|cí diǎn|Kamus
+聪明|cōng ming|Pintar / cerdas
+打扫|dǎ sǎo|Membersihkan / menyapu
+打算|dǎ suàn|Berencana / rencana
+带|dài|Membawa
+担心|dān xīn|Khawatir / cemas
+蛋糕|dàn gāo|Kue tart / bolu
+当然|dāng rán|Tentu saja
+地|de|Dengan (partikel kata keterangan)
+灯|dēng|Lampu
+地方|dì fang|Tempat / daerah
+地铁|dì tiě|Kereta bawah tanah (MRT)
+地图|dì tú|Peta
+电梯|diàn tī|Lift / eskalator
+电子邮件|diàn zǐ yóu jiàn|Email / surat elektronik
+东|dōng|Timur
+冬|dōng|Musim dingin
+动物|dòng wù|Hewan / binatang
+短|duǎn|Pendek (ukuran)
+段|duàn|Penggal / bagian / paragraf
+锻炼|duàn liàn|Berolahraga / melatih fisik
+多么|duō me|Betapa / alangkah
+饿|è|Lapar
+耳朵|ěr duo|Telinga
+发|fā|Mengirim / mengeluarkan
+发烧|fā shāo|Demam
+发现|fā xiàn|Menemukan / menyadari
+方便|fāng biàn|Praktis / mudah / nyaman
+放|fàng|Meletakkan / menaruh
+放心|fàng xīn|Tenang saja / lega
+分|fēn|Menit / poin / membagi
+复习|fù xí|Mengulang pelajaran
+干净|gān jìng|Bersih
+感冒|gǎn mào|Masuk angin / flu
+感兴趣|gǎn xìng qù|Tertarik / berminat
+刚才|gāng cái|Tadi / baru saja
+个子|gè zi|Postur / tinggi badan
+根据|gēn jù|Berdasarkan / menurut
+跟|gēn|Dengan / mengikuti
+更|gèng|Lebih
+公斤|gōng jīn|Kilogram (kg)
+公园|gōng yuán|Taman
+故事|gù shi|Cerita / kisah
+刮风|guā fēng|Bertiup angin
+关|guān|Menutup / mematikan
+关系|guān xì|Hubungan / relasi
+关心|guān xīn|Peduli / memperhatikan
+关于|guān yú|Mengenai / tentang
+国家|guó jiā|Negara
+过|guò|Melewati / merayakan
+过去|guò qu|Masa lalu / lewat ke sana
+还是|hái shì|Atau (dalam pertanyaan) / tetap saja
+害怕|hài pà|Takut
+黑板|hēi bǎn|Papan tulis
+后来|hòu lái|Kemudian / belakangan
+护照|hù zhào|Paspor
+花|huā|Bunga / menghabiskan (uang/waktu)
+画|huà|Melukis / gambar
+坏|huài|Rusak / buruk / jahat
+欢迎|huān yíng|Selamat datang / menyambut
+环境|huán jìng|Lingkungan
+还|huán|Mengembalikan
+换|huàn|Menukar / mengganti
+黄河|huáng hé|Sungai Kuning
+回答|huí dá|Menjawab / jawaban
+会议|huì yì|Rapat / pertemuan
+或者|huò zhě|Atau (dalam pernyataan)
+几乎|jī hū|Hampir
+机会|jī huì|Kesempatan / peluang
+极|jí|Sangat / amat
+季节|jì jié|Musim
+记得|jì de|Ingat / mengingat
+检查|jiǎn chá|Memeriksa / mengecek
+简单|jiǎn dān|Sederhana / mudah
+健康|jiàn kāng|Sehat / kesehatan
+见面|jiàn miàn|Bertemu / berjumpa
+讲|jiǎng|Berbicara / menjelaskan
+教|jiào|Mengajar
+角|jiǎo|Sudut / satuan mata uang (10 fen)
+脚|jiǎo|Kaki
+接|jiē|Menjemput / menerima / menyambung
+街道|jiē dào|Jalan raya
+节目|jié mù|Acara / program
+结束|jié shù|Selesai / berakhir
+节日|jié rì|Hari raya / festival
+解决|jiě jué|Menyelesaikan (masalah)
+借|jiè|Meminjam / meminjamkan
+经常|jīng cháng|Sering
+经过|jīng guò|Melewati / melalui / proses
+经理|jīng lǐ|Manajer
+久|jiǔ|Lama (durasi)
+旧|jiù|Lama / bekas / usang
+句子|jù zi|Kalimat
+决定|jué dìng|Memutuskan / keputusan
+可爱|kě ài|Lucu / menggemaskan
+渴|kě|Haus
+刻|kè|Seperempat jam (15 menit)
+客人|kè rén|Tamu
+空调|kōng tiáo|AC (pendingin ruangan)
+口|kǒu|Mulut / anggota keluarga
+哭|kū|Menangis
+裤子|kù zi|Celana
+筷子|kuài zi|Sumpit
+蓝|lán|Biru
+老|lǎo|Tua / lama
+离开|lí kāi|Meninggalkan / pergi dari
+礼物|lǐ wù|Hadiah / kado
+历史|lì shǐ|Sejarah
+脸|liǎn|Wajah / muka
+练习|liàn xí|Berlatih / latihan
+附近|fù jìn|Sekitar / dekat sini
+辆|liàng|Unit / buah (kata bantu kendaraan)
+聊天|liáo tiān|Mengobrol
+了解|liǎo jiě|Memahami / mengetahui
+邻居|lín jū|Tetangga
+留学|liú xué|Belajar di luar negeri
+楼|lóu|Gedung / lantai
+绿|lǜ|Hijau
+年级|nián jí|Tingkat / kelas (sekolah)
+年轻|nián qīng|Muda
+鸟|niǎo|Burung
+努力|nǔ lì|Berusaha keras / rajin
+爬山|pá shān|Mendaki gunung
+盘子|pán zi|Piring / nampan
+胖|pàng|Gemuk
+啤酒|pí jiǔ|Bir
+皮鞋|pí xié|Sepatu kulit
+瓶子|píng zi|Botol
+其实|qí shí|Sebenarnya / sesungguhnya
+其他|qí tā|Yang lain / lainnya
+奇怪|qí guài|Aneh / heran
+骑|qí|Mengendarai (sepeda/motor/kuda)
+起飞|qǐ fēi|Lepas landas (pesawat)
+起来|qǐ lái|Bangun / berdiri / mulai
+清楚|qīng chu|Jelas
+请假|qǐng jià|Meminta izin / cuti
+秋|qiū|Musim gugur
+裙子|qún zi|Rok
+然后|rán hòu|Lalu / kemudian
+热情|rè qíng|Ramah / bersemangat
+认为|rèn wéi|Berpendapat / menganggap
+认真|rèn zhēn|Serius / sungguh-sungguh
+容易|róng yì|Mudah
+如果|rú guǒ|Jika / kalau
+伞|sǎn|Payung
+上网|shàng wǎng|Berselancar di internet / online
+声音|shēng yīn|Suara / bunyi
+生气|shēng qì|Marah
+世界|shì jiè|Dunia
+试|shì|Mencoba
+瘦|shòu|Kurus
+叔叔|shū shu|Paman / om
+舒服|shū fu|Nyaman / enak badan
+数学|shù xué|Matematika
+树|shù|Pohon
+刷牙|shuā yá|Menggosok gigi
+双|shuāng|Sepasang
+水平|shuǐ píng|Tingkat / level kemampuan
+司机|sī jī|Sopir / pengemudi
+太阳|tài yáng|Matahari
+特别|tè bié|Istimewa / khusus / sangat
+疼|téng|Sakit / nyeri
+提高|tí gāo|Meningkatkan
+体育|tǐ yù|Olahraga / pendidikan jasmani
+甜|tián|Manis
+条|tiáo|Helai / batang (kata bantu benda panjang)
+同事|tóng shì|Rekan kerja
+同意|tóng yì|Setuju / menyetujui
+头发|tóu fa|Rambut
+突然|tū rán|Tiba-tiba
+图书馆|tú shū guǎn|Perpustakaan
+腿|tuǐ|Kaki (tungkai)
+完成|wán chéng|Menyelesaikan
+碗|wǎn|Mangkuk
+万|wàn|Sepuluh ribu (10.000)
+忘记|wàng jì|Lupa
+为|wèi|Untuk / demi
+为了|wèi le|Demi / untuk tujuan
+位|wèi|Orang (kata bantu sopan)
+文化|wén huà|Budaya / kebudayaan
+西|xī|Barat
+习惯|xí guàn|Kebiasaan / terbiasa
+洗手间|xǐ shǒu jiān|Toilet / kamar kecil
+洗澡|xǐ zǎo|Mandi
+夏|xià|Musim panas
+先|xiān|Terlebih dahulu / duluan
+香蕉|xiāng jiāo|Pisang
+像|xiàng|Mirip / seperti
+向|xiàng|Ke arah / menghadap
+小心|xiǎo xīn|Hati-hati
+校长|xiào zhǎng|Kepala sekolah / rektor
+新闻|xīn wén|Berita
+新鲜|xīn xiān|Segar
+信用卡|xìn yòng kǎ|Kartu kredit
+行李箱|xíng lǐ xiāng|Koper
+熊猫|xióng māo|Panda
+需要|xū yào|Membutuhkan / perlu
+选择|xuǎn zé|Memilih / pilihan
+要求|yāo qiú|Menuntut / syarat / permintaan
+爷爷|yé ye|Kakek
+一直|yī zhí|Terus-menerus / lurus
+一定|yí dìng|Pasti / tentu
+一共|yī gòng|Total / seluruhnya
+一会儿|yī huì er|Sebentar
+一样|yī yàng|Sama
+以前|yǐ qián|Dahulu / sebelum
+一般|yī bān|Biasa / pada umumnya
+一边|yī biān|Sambil / di satu sisi
+音乐|yīn yuè|Musik
+银行|yín háng|Bank
+饮料|yǐn liào|Minuman
+应该|yīng gāi|Seharusnya / sebaiknya
+影响|yǐng xiǎng|Memengaruhi / pengaruh
+用|yòng|Menggunakan / memakai
+游戏|yóu xì|Permainan / game
+有名|yǒu míng|Terkenal
+又|yòu|Lagi (sudah terjadi)
+遇到|yù dào|Bertemu / menemui
+元|yuán|Yuan (mata uang Tiongkok)
+愿意|yuàn yì|Bersedia / mau
+月亮|yuè liang|Bulan (di langit)
+越|yuè|Semakin
+站|zhàn|Berdiri / stasiun / halte
+张|zhāng|Lembar (kata bantu) / bermarga Zhang
+长|zhǎng|Tumbuh / kepala (jabatan)
+着急|zháo jí|Cemas / terburu-buru
+照顾|zhào gu|Merawat / menjaga
+照片|zhào piàn|Foto
+照相机|zhào xiàng jī|Kamera
+只|zhǐ|Hanya
+只有...才...|zhǐ yǒu ...cái ...|Hanya jika... baru...
+中间|zhōng jiān|Tengah / di antara
+中文|zhōng wén|Bahasa Mandarin
+终于|zhōng yú|Akhirnya
+种|zhǒng|Jenis / macam
+重要|zhòng yào|Penting
+周末|zhōu mò|Akhir pekan
+主要|zhǔ yào|Utama
+注意|zhù yì|Memperhatikan / hati-hati
+自己|zì jǐ|Diri sendiri
+自行车|zì xíng chē|Sepeda
+总是|zǒng shì|Selalu
+嘴|zuǐ|Mulut
+最后|zuì hòu|Terakhir / akhirnya
+最近|zuì jìn|Akhir-akhir ini / belakangan ini
+作业|zuò yè|Tugas / PR
+相信|xiāng xìn|Percaya / meyakini
+马|mǎ|Kuda
+马上|mǎ shàng|Segera / langsung
+满意|mǎn yì|Puas
+帽子|mào zi|Topi
+米|mǐ|Beras / meter
+面包|miàn bāo|Roti
+明白|míng bai|Mengerti / paham
+拿|ná|Mengambil / memegang
+奶奶|nǎi nai|Nenek
+南|nán|Selatan
+难|nán|Sulit / susah
+难过|nán guò|Sedih / murung
+        `
+      },
+      {
+        category: "HSK 4",
+        raw: `
+爱情|ài qíng|Cinta / asmara
+安排|ān pái|Mengatur / menjadwalkan
+安全|ān quán|Aman / keselamatan
+报名|bào míng|Mendaftar
+保证|bǎo zhèng|Menjamin / jaminan
+保护|bǎo hù|Melindungi / perlindungan
+包子|bāo zi|Bakpao
+棒|bàng|Hebat / bagus sekali
+百分之|bǎi fēn zhī|Persen (%)
+按照|àn zhào|Sesuai dengan / menurut
+按时|àn shí|Tepat waktu
+抱|bào|Memeluk / menggendong
+表格|biǎo gé|Formulir / tabel
+标准|biāo zhǔn|Standar
+遍|biàn|Kali (dari awal sampai akhir)
+毕业|bì yè|Lulus (sekolah/kuliah)
+比如|bǐ rú|Misalnya / contohnya
+笨|bèn|Bodoh / lamban
+本来|běn lái|Semula / seharusnya
+倍|bèi|Kali lipat
+抱歉|bào qiàn|Maaf / menyesal
+表演|biǎo yǎn|Pertunjukan / tampil
+表示|biǎo shì|Menyatakan / menunjukkan
+表扬|biǎo yáng|Memuji / pujian
+擦|cā|Mengelap / menghapus
+部分|bù fen|Bagian / sebagian
+不仅|bù jǐn|Tidak hanya
+不管|bù guǎn|Tidak peduli / bagaimanapun
+不得不|bù dé bù|Terpaksa / mau tidak mau
+不过|bú guò|Namun / tetapi / hanya saja
+博士|bó shì|Doktor (S3)
+并且|bìng qiě|Dan juga / selain itu
+饼干|bǐng gān|Biskuit
+材料|cái liào|Bahan / material
+猜|cāi|Menebak
+参观|cān guān|Berkunjung / meninjau
+乘坐|chéng zuò|Naik (kendaraan)
+超过|chāo guò|Melebihi / melampaui
+场|chǎng|Lapangan / acara (kata bantu)
+长江|cháng jiāng|Sungai Yangtze
+长城|cháng chéng|Tembok Besar China
+尝|cháng|Mencicipi / merasakan
+差不多|chà bu duō|Hampir sama / kira-kira
+厕所|cè suǒ|Toilet / WC
+餐厅|cān tīng|Restoran / ruang makan
+成为|chéng wéi|Menjadi
+成功|chéng gōng|Berhasil / sukses
+诚实|chéng shí|Jujur
+传真|chuán zhēn|Faksimile / faks
+厨房|chú fáng|Dapur
+出现|chū xiàn|Muncul / timbul
+出生|chū shēng|Lahir
+出发|chū fā|Berangkat
+出差|chū chāi|Perjalanan dinas
+抽烟|chōu yān|Merokok
+重新|chóng xīn|Ulang / kembali dari awal
+吃惊|chī jīng|Terkejut / kaget
+词语|cí yǔ|Kosakata / istilah
+窗户|chuāng hu|Jendela
+从来|cóng lái|Dari dulu / selalu (dengan negatif)
+打折|dǎ zhé|Diskon / potongan harga
+打招呼|dǎ zhāo hu|Menyapa
+打印|dǎ yìn|Mencetak (print)
+打扰|dǎ rǎo|Mengganggu
+打扮|dǎ ban|Berdandan / berpakaian
+答案|dá àn|Jawaban
+错误|cuò wù|Kesalahan / keliru
+存|cún|Menyimpan / menabung
+粗心|cū xīn|Ceroboh / kurang teliti
+大概|dà gài|Kira-kira / kemungkinan besar
+打针|dǎ zhēn|Suntik / disuntik
+大使馆|dà shǐ guǎn|Kedutaan besar
+到处|dào chù|Di mana-mana
+倒|dào|Menuang / terbalik / malah
+导游|dǎo yóu|Pemandu wisata
+刀|dāo|Pisau
+当时|dāng shí|Pada saat itu
+当|dāng|Menjadi / saat / ketika
+戴|dài|Memakai (aksesoris/topi/kacamata)
+大夫|dài fu|Dokter
+大约|dà yuē|Kira-kira / sekitar
+道歉|dào qiàn|Meminta maaf
+到底|dào dǐ|Sebenarnya / pada akhirnya
+得|dé|Mendapatkan / memperoleh
+掉|diào|Jatuh / hilang
+地址|dì zhǐ|Alamat
+地球|dì qiú|Bumi
+地点|dì diǎn|Lokasi / tempat
+底|dǐ|Dasar / akhir / bagian bawah
+低|dī|Rendah
+等|děng|Dan lain-lain / menunggu
+登机牌|dēng jī pái|Boarding pass
+得意|dé yì|Bangga / puas diri
+丢|diū|Hilang / membuang
+调查|diào chá|Menyelidiki / survei
+动作|dòng zuò|Gerakan
+发生|fā shēng|Terjadi
+而|ér|Sedangkan / dan / tetapi
+儿童|ér tóng|Anak-anak
+对于|duì yú|Mengenai / terhadap
+对面|duì miàn|Seberang / di depan
+对话|duì huà|Dialog / percakapan
+短信|duǎn xìn|SMS / pesan singkat
+肚子|dù zi|Perut
+堵车|dǔ chē|Macet lalu lintas
+法律|fǎ lǜ|Hukum
+发展|fā zhǎn|Berkembang / perkembangan
+翻译|fān yì|Menerjemahkan / penerjemah
+放松|fàng sōng|Rileks / bersantai
+放暑假|fàng shǔ jià|Libur musim panas
+放弃|fàng qì|Menyerah / melepaskan
+房东|fáng dōng|Pemilik rumah sewa
+方向|fāng xiàng|Arah
+方面|fāng miàn|Aspek / segi / bidang
+方法|fāng fǎ|Metode / cara
+反对|fǎn duì|Menentang / menolak
+烦恼|fán nǎo|Galau / pusing / khawatir
+丰富|fēng fù|Kaya / berlimpah / beragam
+份|fèn|Bagian / porsi / rangkap
+否则|fǒu zé|Jika tidak / kalau tidak
+干杯|gān bēi|Bersulang
+改变|gǎi biàn|Mengubah / perubahan
+负责|fù zé|Bertanggung jawab
+父亲|fù qīn|Ayah (formal)
+富|fù|Kaya
+复杂|fù zá|Rumit / kompleks
+复印|fù yìn|Fotokopi
+付款|fù kuǎn|Membayar / pembayaran
+符合|fú hé|Sesuai dengan / memenuhi
+感觉|gǎn jué|Perasaan / merasa
+感动|gǎn dòng|Terharu
+感情|gǎn qíng|Perasaan / emosi / hubungan
+公里|gōng lǐ|Kilometer (km)
+各|gè|Masing-masing / setiap
+胳膊|gē bo|Lengan
+高速公路|gāo sù gōng lù|Jalan tol
+刚|gāng|Baru saja
+干|gàn|Mengerjakan / melakukan
+赶|gǎn|Mengejar / buru-buru
+敢|gǎn|Berani
+感谢|gǎn xiè|Berterima kasih
+工资|gōng zī|Gaji / upah
+功夫|gōng fu|Kungfu / waktu luang / keahlian
+共同|gòng tóng|Bersama
+观众|guān zhòng|Penonton
+关键|guān jiàn|Kunci / hal penting
+挂|guà|Menggantung / menutup telepon
+顾客|gù kè|Pelanggan
+故意|gù yì|Sengaja
+鼓励|gǔ lì|Mendorong / memberi semangat
+估计|gū jì|Memperkirakan / perkiraan
+购物|gòu wù|Berbelanja
+够|gòu|Cukup
+光|guāng|Cahaya / habis / hanya
+管理|guǎn lǐ|Mengelola / manajemen
+航班|háng bān|Penerbangan
+互联网|hù lián wǎng|Internet
+后悔|hòu huǐ|Menyesal
+厚|hòu|Tebal
+盒子|hé zi|Kotak
+合适|hé shì|Cocok / sesuai
+合格|hé gé|Memenuhi syarat / lulus
+号码|hào mǎ|Nomor
+好像|hǎo xiàng|Sepertinya / tampaknya
+好处|hǎo chu|Manfaat / keuntungan
+护士|hù shi|Perawat
+互相|hù xiāng|Saling
+怀疑|huái yí|Curiga / meragukan
+积累|jī lěi|Mengumpulkan / akumulasi
+积极|jī jí|Aktif / positif
+激动|jī dòng|Terharu / bersemangat
+基础|jī chǔ|Dasar / fondasi
+获得|huò dé|Memperoleh / mendapatkan
+火|huǒ|Api
+活泼|huó po|Lincah / ceria
+活动|huó dòng|Kegiatan / aktivitas
+回忆|huí yì|Mengenang / kenangan
+及时|jí shí|Tepat waktu / segera
+即使|jí shǐ|Meskipun / sekalipun
+寄|jì|Mengirim (surat/paket)
+假|jiǎ|Palsu / libur
+家具|jiā jù|Perabotan / mebel
+加油站|jiā yóu zhàn|SPBU / pom bensin
+加班|jiā bān|Lembur
+记者|jì zhě|Wartawan / jurnalis
+计划|jì huà|Rencana / merencanakan
+继续|jì xù|Melanjutkan
+既然|jì rán|Karena sudah / mengingat
+技术|jì shù|Teknologi / teknik
+坚持|jiān chí|Bertahan / gigih
+价格|jià gé|Harga
+减肥|jiǎn féi|Menurunkan berat badan / diet
+交通|jiāo tōng|Lalu lintas / transportasi
+交流|jiāo liú|Berkomunikasi / bertukar pikiran
+交|jiāo|Menyerahkan / berteman
+降落|jiàng luò|Mendarat
+降低|jiàng dī|Menurunkan
+奖金|jiǎng jīn|Bonus / hadiah uang
+将来|jiāng lái|Masa depan / kelak
+建议|jiàn yì|Saran / menyarankan
+减少|jiǎn shǎo|Mengurangi / berkurang
+骄傲|jiāo ào|Sombong / bangga
+郊区|jiāo qū|Pinggiran kota
+饺子|jiǎo zi|Pangsit / jiaozi
+尽管|jǐn guǎn|Meskipun / silakan saja
+解释|jiě shì|Menjelaskan / penjelasan
+节约|jié yuē|Menghemat
+节|jié|Hari raya / bagian / ruas
+结果|jié guǒ|Hasil / akibatnya
+接着|jiē zhe|Kemudian / selanjutnya
+接受|jiē shòu|Menerima
+教育|jiào yù|Pendidikan / mendidik
+教授|jiào shòu|Profesor
+禁止|jìn zhǐ|Melarang
+紧张|jǐn zhāng|Gugup / tegang
+进行|jìn xíng|Melaksanakan / berlangsung
+竟然|jìng rán|Ternyata / tak disangka
+竞争|jìng zhēng|Bersaing / kompetisi
+警察|jǐng chá|Polisi
+景色|jǐng sè|Pemandangan
+经验|jīng yàn|Pengalaman
+经历|jīng lì|Mengalami / pengalaman
+经济|jīng jì|Ekonomi
+精彩|jīng cǎi|Luar biasa / memukau
+京剧|jīng jù|Opera Beijing
+究竟|jiū jìng|Sebenarnya / pada akhirnya
+镜子|jìng zi|Cermin
+举|jǔ|Mengangkat
+烤鸭|kǎo yā|Bebek panggang
+看法|kàn fǎ|Pandangan / pendapat
+开心|kāi xīn|Senang / gembira
+开玩笑|kāi wán xiào|Bercanda
+距离|jù lí|Jarak
+聚会|jù huì|Berkumpul / pesta
+拒绝|jù jué|Menolak
+举行|jǔ xíng|Mengadakan (acara)
+举办|jǔ bàn|Menyelenggarakan
+棵|kē|Batang (kata bantu pohon/tanaman)
+考虑|kǎo lǜ|Mempertimbangkan
+科学|kē xué|Ilmu pengetahuan / sains
+恐怕|kǒng pà|Jangan-jangan / khawatirnya
+空气|kōng qì|Udara
+空|kōng|Kosong
+肯定|kěn dìng|Pasti / menyetujui
+客厅|kè tīng|Ruang tamu
+可惜|kě xī|Sayang sekali
+可是|kě shì|Tetapi / namun
+可怜|kě lián|Kasihan
+咳嗽|ké sou|Batuk
+矿泉水|kuàng quán shuǐ|Air mineral
+苦|kǔ|Pahit / menderita
+困|kùn|Mengantuk / terjebak
+浪费|làng fèi|Memboroskan / sia-sia
+懒|lǎn|Malas
+来自|lái zì|Berasal dari
+来得及|lái de jí|Sempat / masih keburu
+来不及|lái bu jí|Tidak sempat / terlambat
+辣|là|Pedas
+拉|lā|Menarik
+垃圾桶|lā jī tǒng|Tempat sampah
+困难|kùn nan|Kesulitan / sulit
+老虎|lǎo hǔ|Harimau
+浪漫|làng màn|Romantis
+冷静|lěng jìng|Tenang / berkepala dingin
+俩|liǎ|Berdua
+厉害|lì hai|Hebat / parah / galak
+力气|lì qi|Tenaga / kekuatan
+例如|lì rú|Misalnya / sebagai contoh
+礼貌|lǐ mào|Sopan santun
+礼拜天|lǐ bài tiān|Hari Minggu
+理想|lǐ xiǎng|Cita-cita / ideal
+理解|lǐ jiě|Memahami / pengertian
+理发|lǐ fà|Potong rambut
+连|lián|Bahkan / menghubungkan
+联系|lián xì|Menghubungi / kontak
+凉快|liáng kuai|Sejuk / adem
+麻烦|má fan|Merepotkan / repot / masalah
+律师|lǜ shī|Pengacara
+乱|luàn|Berantakan / kacau
+旅行|lǚ xíng|Bepergian / wisata
+留|liú|Tinggal / menyisakan
+流行|liú xíng|Populer / tren
+流利|liú lì|Lancar / fasih
+另外|lìng wài|Selain itu / yang lain
+零钱|líng qián|Uang receh / kembalian
+满|mǎn|Penuh
+马虎|mǎ hu|Ceroboh / asal-asalan
+毛|máo|Bulu / 0,1 yuan
+母亲|mǔ qīn|Ibu (formal)
+民族|mín zú|Suku bangsa / etnis
+秒|miǎo|Detik
+免费|miǎn fèi|Gratis
+密码|mì mǎ|Kata sandi / password / PIN
+迷路|mí lù|Tersesat
+梦|mèng|Mimpi
+美丽|měi lì|Indah / cantik
+毛巾|máo jīn|Handuk
+耐心|nài xīn|Sabar / kesabaran
+目的|mù dì|Tujuan
+广播|guǎng bō|Siaran radio / penyiaran
+害羞|hài xiū|Malu / pemalu
+海洋|hǎi yáng|Samudra / lautan
+过程|guò chéng|Proses
+果汁|guǒ zhī|Jus buah
+国际|guó jì|Internasional
+国籍|guó jí|Kewarganegaraan
+规定|guī dìng|Peraturan / menetapkan
+逛|guàng|Jalan-jalan / melihat-lihat
+广告|guǎng gào|Iklan
+汗|hàn|Keringat
+寒假|hán jià|Libur musim dingin
+陪|péi|Menemani
+葡萄|pú tao|Anggur
+破|pò|Rusak / pecah / robek
+平时|píng shí|Hari biasa / biasanya
+乒乓球|pīng pāng qiú|Tenis meja / pingpong
+骗|piàn|Menipu / membohongi
+篇|piān|Lembar / artikel (kata bantu)
+脾气|pí qi|Watak / emosi / amarah
+皮肤|pí fū|Kulit
+批评|pī píng|Mengkritik / kritik
+普通话|pǔ tōng huà|Bahasa Mandarin standar
+普遍|pǔ biàn|Umum / merata
+其次|qí cì|Berikutnya / kedua
+轻|qīng|Ringan
+亲戚|qīn qi|Kerabat / saudara
+巧克力|qiǎo kè lì|Cokelat
+桥|qiáo|Jembatan
+敲|qiāo|Mengetuk
+签证|qiān zhèng|Visa
+千万|qiān wàn|Jangan sampai / sepuluh juta
+气候|qì hòu|Iklim
+其中|qí zhōng|Di antaranya
+情况|qíng kuàng|Keadaan / situasi
+轻松|qīng sōng|Santai / ringan
+穷|qióng|Miskin
+热闹|rè nao|Ramai / meriah
+然而|rán ér|Namun / akan tetapi
+确实|què shí|Memang / sungguh
+却|què|Tetapi / malah
+缺少|quē shǎo|Kekurangan
+缺点|quē diǎn|Kekurangan / kelemahan
+全部|quán bù|Seluruhnya / semua
+取|qǔ|Mengambil
+区别|qū bié|Perbedaan
+任务|rèn wu|Tugas / misi
+任何|rèn hé|Apa pun / mana pun
+扔|rēng|Melempar / membuang
+稍微|shāo wēi|Sedikit / agak
+商量|shāng liang|Berdiskusi / bermusyawarah
+伤心|shāng xīn|Sedih / patah hati
+沙发|shā fā|Sofa
+森林|sēn lín|Hutan
+散步|sàn bù|Jalan-jalan santai
+入口|rù kǒu|Pintu masuk
+日记|rì jì|Buku harian / diari
+仍然|réng rán|Masih / tetap
+社会|shè huì|Masyarakat / sosial
+勺子|sháo zi|Sendok
+深|shēn|Dalam
+失望|shī wàng|Kecewa
+失败|shī bài|Gagal / kegagalan
+剩|shèng|Tersisa / sisa
+省|shěng|Provinsi / menghemat
+生意|shēng yì|Bisnis / dagang
+生命|shēng mìng|Kehidupan / nyawa
+生活|shēng huó|Kehidupan / hidup
+甚至|shèn zhì|Bahkan
+申请|shēn qǐng|Mengajukan / melamar
+十分|shí fēn|Sangat / amat
+师傅|shī fu|Master / tukang / panggilan hormat
+实际|shí jì|Kenyataan / praktis
+收入|shōu rù|Pendapatan / penghasilan
+收|shōu|Menerima / mengumpulkan
+适应|shì yìng|Menyesuaikan diri / beradaptasi
+适合|shì hé|Cocok / sesuai
+是否|shì fǒu|Apakah / ya atau tidak
+世纪|shì jì|Abad
+使用|shǐ yòng|Menggunakan
+使|shǐ|Membuat / menyebabkan
+实在|shí zài|Sungguh / nyata / jujur
+首都|shǒu dū|Ibu kota
+收拾|shōu shi|Membereskan / merapikan
+首先|shǒu xiān|Pertama-tama
+顺便|shùn biàn|Sekalian / sambil lalu
+帅|shuài|Tampan / ganteng
+数字|shù zì|Angka / digit
+数量|shù liàng|Jumlah / kuantitas
+熟悉|shú xī|Akrab / mengenal baik
+输|shū|Kalah
+售货员|shòu huò yuán|Pramuniaga / penjaga toko
+受到|shòu dào|Mendapatkan / mengalami
+受不了|shòu bù liǎo|Tidak tahan
+顺序|shùn xù|Urutan
+顺利|shùn lì|Lancar
+说明|shuō míng|Menjelaskan / keterangan
+所有|suǒ yǒu|Semua / seluruh
+孙子|sūn zi|Cucu laki-laki
+随着|suí zhe|Seiring dengan
+随便|suí biàn|Terserah / sembarangan
+酸|suān|Asam / pegal
+速度|sù dù|Kecepatan
+塑料袋|sù liào dài|Kantong plastik
+死|sǐ|Mati / meninggal
+硕士|shuò shì|Magister (S2)
+抬|tái|Mengangkat
+台|tái|Unit (kata bantu mesin/TV) / panggung
+态度|tài du|Sikap
+特点|tè diǎn|Ciri khas
+讨厌|tǎo yàn|Membenci / menyebalkan
+讨论|tǎo lùn|Berdiskusi / membahas
+趟|tàng|Kali (perjalanan)
+躺|tǎng|Berbaring
+糖|táng|Gula / permen
+汤|tāng|Sup / kuah
+谈|tán|Berbicara / mengobrol
+弹钢琴|tán gāng qín|Bermain piano
+提供|tí gōng|Menyediakan / memberikan
+提|tí|Menjinjing / menyebut / mengajukan
+提前|tí qián|Memajukan waktu / lebih awal
+同时|tóng shí|Pada saat bersamaan
+同情|tóng qíng|Simpati / bersimpati
+通知|tōng zhī|Memberitahukan / pengumuman
+通过|tōng guò|Melewati / melalui / lulus
+挺|tǐng|Cukup / sangat / tegak
+停|tíng|Berhenti
+条件|tiáo jiàn|Syarat / kondisi
+填空|tián kòng|Mengisi bagian kosong
+提醒|tí xǐng|Mengingatkan
+推迟|tuī chí|Menunda
+推|tuī|Mendorong
+脱|tuō|Melepas (pakaian/sepatu)
+温度|wēn dù|Suhu / temperatur
+味道|wèi dào|Rasa / aroma
+卫生间|wèi shēng jiān|Kamar mandi / toilet
+危险|wēi xiǎn|Bahaya / berbahaya
+网站|wǎng zhàn|Situs web / website
+网球|wǎng qiú|Tenis
+往往|wǎng wǎng|Sering kali
+完全|wán quán|Sepenuhnya / sama sekali
+袜子|wà zi|Kaus kaki
+污染|wū rǎn|Polusi / pencemaran
+文章|wén zhāng|Artikel / karangan
+无|wú|Tidak ada / tanpa
+相反|xiāng fǎn|Sebaliknya / berlawanan
+羡慕|xiàn mù|Iri / mengagumi
+现金|xiàn jīn|Uang tunai
+咸|xián|Asin
+西红柿|xī hóng shì|Tomat
+吸引|xī yǐn|Menarik perhatian
+误会|wù huì|Salah paham
+无论|wú lùn|Tidak peduli / bagaimanapun
+无聊|wú liáo|Bosan / membosankan
+香|xiāng|Harum / wangi / enak
+相同|xiāng tóng|Sama / serupa
+难道|nán dào|Masak sih / apakah mungkin
+排队|pái duì|Mengantre
+偶尔|ǒu ěr|Kadang-kadang / sesekali
+暖和|nuǎn huo|Hangat
+弄|nòng|Mengerjakan / membuat / mengurus
+年龄|nián líng|Usia / umur
+能力|néng lì|Kemampuan
+内容|nèi róng|Isi / konten
+内|nèi|Dalam / di dalam
+难受|nán shòu|Tidak enak badan / sedih
+判断|pàn duàn|Memutuskan / menilai / penilaian
+排列|pái liè|Menyusun / berbaris
+信息|xìn xī|Informasi / pesan
+许多|xǔ duō|Banyak
+修理|xiū lǐ|Memperbaiki / servis
+性格|xìng gé|Sifat / karakter
+性别|xìng bié|Jenis kelamin
+幸福|xìng fú|Bahagia / kebahagiaan
+醒|xǐng|Terbangun / sadar
+行|xíng|Boleh / oke / baris
+兴奋|xīng fèn|Bersemangat / gembira sekali
+信心|xìn xīn|Kepercayaan diri
+呀|ya|Ya / wah (partikel seru)
+学期|xué qī|Semester
+压力|yā lì|Tekanan / stres
+眼镜|yǎn jìng|Kacamata
+演员|yǎn yuán|Aktor / aktris
+演出|yǎn chū|Pertunjukan / pementasan
+研究|yán jiū|Meneliti / penelitian
+盐|yán|Garam
+严重|yán zhòng|Serius / parah
+严格|yán gé|Ketat / disiplin
+亚洲|yà zhōu|Asia
+牙膏|yá gāo|Pasta gigi
+养成|yǎng chéng|Membentuk (kebiasaan)
+阳光|yáng guāng|Sinar matahari
+样子|yàng zi|Bentuk / penampilan / rupa
+以为|yǐ wéi|Mengira
+以|yǐ|Dengan / menggunakan / berdasarkan
+一切|yī qiè|Segala sesuatu / semuanya
+页|yè|Halaman
+叶子|yè zi|Daun
+也许|yě xǔ|Mungkin / barangkali
+钥匙|yào shi|Kunci
+要是|yào shi|Kalau / jika
+邀请|yāo qǐng|Mengundang / undangan
+艺术|yì shù|Seni
+意见|yì jiàn|Pendapat / saran
+因此|yīn cǐ|Oleh karena itu
+幽默|yōu mò|Humoris
+优秀|yōu xiù|Unggul / berprestasi
+优点|yōu diǎn|Kelebihan / keunggulan
+永远|yǒng yuǎn|Selamanya
+勇敢|yǒng gǎn|Berani
+应聘|yìng pìn|Melamar pekerjaan
+赢|yíng|Menang
+印象|yìn xiàng|Kesan
+引起|yǐn qǐ|Menimbulkan / menyebabkan
+由|yóu|Oleh / dari
+尤其|yóu qí|Terutama / khususnya
+由于|yóu yú|Karena / disebabkan oleh
+语法|yǔ fǎ|Tata bahasa
+羽毛球|yǔ máo qiú|Bulu tangkis / badminton
+与|yǔ|Dan / dengan
+愉快|yú kuài|Menyenangkan / gembira
+于是|yú shì|Maka / lalu
+有趣|yǒu qù|Menarik / lucu
+友谊|yǒu yì|Persahabatan
+友好|yǒu hǎo|Ramah / bersahabat
+邮局|yóu jú|Kantor pos
+预习|yù xí|Mempersiapkan pelajaran
+语言|yǔ yán|Bahasa
+原来|yuán lái|Ternyata / semula
+暂时|zàn shí|Sementara
+咱们|zán men|Kita
+杂志|zá zhì|Majalah
+允许|yǔn xǔ|Mengizinkan
+云|yún|Awan
+阅读|yuè dú|Membaca
+约会|yuē huì|Janji temu / kencan
+原因|yuán yīn|Alasan / penyebab
+原谅|yuán liàng|Memaafkan
+责任|zé rèn|Tanggung jawab
+脏|zāng|Kotor
+增加|zēng jiā|Menambah / meningkat
+正式|zhèng shì|Resmi / formal
+正确|zhèng què|Benar / tepat
+正好|zhèng hǎo|Kebetulan / pas
+正常|zhèng cháng|Normal
+整理|zhěng lǐ|Merapikan / menyusun
+真正|zhēn zhèng|Sejati / benar-benar
+照|zhào|Memfoto / menerangi / sesuai
+招聘|zhāo pìn|Lowongan kerja / merekrut
+占线|zhàn xiàn|Sibuk (telepon)
+之|zhī|Dari / milik (sastra)
+证明|zhèng míng|Membuktikan / bukti
+支持|zhī chí|Mendukung / dukungan
+至少|zhì shǎo|Setidaknya / paling sedikit
+指|zhǐ|Menunjuk / jari
+只要|zhǐ yào|Asalkan
+只好|zhǐ hǎo|Terpaksa / mau tidak mau
+职业|zhí yè|Pekerjaan / profesi
+直接|zhí jiē|Langsung
+植物|zhí wù|Tumbuhan / tanaman
+值得|zhí de|Layak / pantas
+知识|zhī shi|Pengetahuan
+重|zhòng|Berat
+质量|zhì liàng|Kualitas / mutu
+重点|zhòng diǎn|Poin penting / fokus
+赚|zhuàn|Menghasilkan uang / untung
+转|zhuǎn|Berbelok / memutar / meneruskan
+专业|zhuān yè|Jurusan / profesional
+专门|zhuān mén|Khusus
+著名|zhù míng|Terkenal / ternama
+祝贺|zhù hè|Mengucapkan selamat
+主意|zhu yi|Ide / gagasan
+周围|zhōu wéi|Sekitar / sekeliling
+重视|zhòng shì|Mementingkan / memperhatikan
+准时|zhǔn shí|Tepat waktu
+准确|zhǔn què|Akurat / tepat
+仔细|zǐ xì|Teliti / cermat
+作用|zuò yòng|Fungsi / peran / efek
+作家|zuò jiā|Penulis / pengarang
+左右|zuǒ yòu|Sekitar / kiri kanan
+尊重|zūn zhòng|Menghormati
+最好|zuì hǎo|Sebaiknya / paling baik
+租|zū|Menyewa
+总结|zǒng jié|Menyimpulkan / kesimpulan
+自信|zì xìn|Percaya diri
+自然|zì rán|Alam / alami / wajar
+座|zuò|Tempat duduk / kata bantu gedung/gunung
+作者|zuò zhě|Penulis / pengarang
+座位|zuò wèi|Tempat duduk / kursi
+详细|xiáng xì|Terperinci / detail
+心情|xīn qíng|Suasana hati / mood
+笑话|xiào huà|Lelucon / candaan
+效果|xiào guǒ|Efek / hasil
+小说|xiǎo shuō|Novel
+小伙子|xiǎo huǒ zi|Pemuda / anak muda
+小吃|xiǎo chī|Makanan ringan / camilan
+消息|xiāo xi|Berita / kabar
+橡皮|xiàng pí|Penghapus / karet
+响|xiǎng|Berbunyi / nyaring
+信封|xìn fēng|Amplop
+辛苦|xīn kǔ|Lelah / kerja keras
+        `
+      }
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      "HSK 1",
+      "HSK 2",
+      "HSK 3",
+      "HSK 4"
+    ];
+
+    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+    const PAGE_SIZE = 60;
+
+    // Keys LocalStorage
+    const LS_VOCAB_KEY = 'hsk_vocab_data_v1';
+    const LS_PROGRESS_KEY = 'hsk_mastered_v1';
+    const LS_ADMIN_PIN_KEY = 'hsk_admin_pin_v1';
+    const LS_SETTINGS_KEY = 'hsk_settings_v1';
+    const LS_FIREBASE_CONFIG_KEY = 'hsk_firebase_config_v1';
+    const LS_PWA_DISMISSED_KEY = 'hsk_pwa_banner_dismissed_v1';
+
+    // State Global Aplikasi
+    let INITIAL_VOCAB = [];
+    let vocabList = [];
+    let filteredVocab = [];
+    let currentDisplayLimit = PAGE_SIZE;
+    let userProgress = {}; // { [id]: 'mastered' | 'review' }
+    let appSettings = {
+      theme: 'dark',
+      speechRate: 1.0,
+      activeTab: 'kamus',
+      selectedCategory: 'ALL',
+      statusFilter: 'all'
+    };
+
+    // State Audio Engine
+    let activeAudioSessionId = 0;
+    let activeSpeakerBtn = null;
+    let fallbackTimeoutTimer = null;
+
+    // State Fullscreen Modal
+    let currentFsId = null;
+
+    // State Flashcard
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcSessionMastered = 0;
+    let fcOptions = {
+      hidePinyin: false,
+      hideHanzi: false,
+      autoAudio: false
+    };
+
+    // State Kuis
+    let quizDirection = 'hanzi-to-id';
+    let quizQuestions = [];
+    let quizCurrentIdx = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizWrongItems = [];
+    let quizLocked = false;
+
+    // State Pasangkan (Matching)
+    let matchSelectedHanzi = null;
+    let matchSelectedMeaning = null;
+    let matchSolved = 0;
+    let matchInterval = null;
+    let matchSeconds = 0;
+
+    // State Susun Kata (Builder)
+    let buildCurrentItem = null;
+    let buildPool = [];
+    let buildSelectedIndices = [];
+    let buildScore = 0;
+
+    // Firebase Firestore Compat State
+    let firestoreDb = null;
+    let firestoreUnsubscribe = null;
+
+    // PWA Install State
+    let deferredPwaPrompt = null;
+
+    // =========================================================================
+    // 2. HELPER KEAMANAN HTML, PENCARIAN & TOAST
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function isItemNew(item) {
+      if (!item || !item.createdAt) return false;
+      return (Date.now() - Number(item.createdAt)) <= SEVEN_DAYS_MS;
+    }
+
+    function normalizePinyin(str) {
+      if (!str) return '';
+      return str
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/ü/g, 'u')
+        .replace(/Ü/g, 'U')
+        .toLowerCase()
+        .replace(/\s+/g, '');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-[#0d1b2e] text-cyan-300 border-cyan-500/50',
+        success: 'bg-cyan-950 text-cyan-200 border-cyan-400',
+        error: 'bg-rose-950 text-rose-200 border-rose-500'
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-2xl border shadow-xl text-xs font-bold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    // =========================================================================
+    // 3. MULTI-TIER MANDARIN AUDIO ENGINE (KONJUNGSI & WEBVIEW COMPATIBLE)
+    // =========================================================================
+    function normalizeSpeechText(text) {
+      if (!text) return '';
+      let clean = String(text).trim();
+      // Normalisasi pola konjungsi bertitik seperti 虽然...但是... -> 虽然，但是
+      clean = clean
+        .replace(/\.{2,}|…+/g, '，')
+        .replace(/^，+|，+$/g, '')
+        .replace(/，{2,}/g, '，')
+        .replace(/([A-Za-z0-9]+)([\u4e00-\u9fa5])/g, '$1 $2')
+        .replace(/([\u4e00-\u9fa5])([A-Za-z0-9]+)/g, '$1 $2')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return clean;
+    }
+
+    function getAudioEndpoints(text) {
+      const q = encodeURIComponent(text);
+      return [
+        `https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=${q}`,
+        `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=zh-CN&client=gtx&q=${q}`,
+        `https://dict.youdao.com/dictvoice?audio=${q}&type=2`,
+        `https://fanyi.baidu.com/gettts?lan=zh&text=${q}&spd=4&source=web`
+      ];
+    }
+
+    function clearSpeakerPulse() {
+      if (activeSpeakerBtn) {
+        activeSpeakerBtn.classList.remove('speaking-pulse');
+        activeSpeakerBtn = null;
+      }
+    }
+
+    function stopCurrentAudio() {
+      activeAudioSessionId++;
+      if (fallbackTimeoutTimer) {
+        clearTimeout(fallbackTimeoutTimer);
+        fallbackTimeoutTimer = null;
+      }
+      const audioEl = document.getElementById('tts-audio');
+      if (audioEl) {
+        try {
+          audioEl.onloadedmetadata = null;
+          audioEl.onended = null;
+          audioEl.onerror = null;
+          audioEl.pause();
+          audioEl.removeAttribute('src');
+          audioEl.load();
+        } catch (e) {}
+      }
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      clearSpeakerPulse();
+    }
+
+    function playSingleSegment(segmentText, sessionId, speed) {
+      return new Promise((resolve) => {
+        if (sessionId !== activeAudioSessionId) {
+          resolve(false);
+          return;
+        }
+        const audioEl = document.getElementById('tts-audio');
+        if (!audioEl) {
+          resolve(false);
+          return;
+        }
+
+        const endpoints = getAudioEndpoints(segmentText);
+        let epIdx = 0;
+
+        const tryNextEndpoint = () => {
+          if (sessionId !== activeAudioSessionId) {
+            resolve(false);
+            return;
+          }
+          if (epIdx >= endpoints.length) {
+            resolve(false);
+            return;
+          }
+
+          const url = endpoints[epIdx++];
+          let settled = false;
+
+          const cleanup = () => {
+            if (fallbackTimeoutTimer) {
+              clearTimeout(fallbackTimeoutTimer);
+              fallbackTimeoutTimer = null;
+            }
+            audioEl.onloadedmetadata = null;
+            audioEl.onended = null;
+            audioEl.onerror = null;
+          };
+
+          const failAndNext = () => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            tryNextEndpoint();
+          };
+
+          fallbackTimeoutTimer = setTimeout(failAndNext, 2500);
+
+          audioEl.onloadedmetadata = () => {
+            if (sessionId !== activeAudioSessionId) return;
+            if (audioEl.duration && !isNaN(audioEl.duration) && audioEl.duration <= 0.12) {
+              failAndNext();
+            }
+          };
+
+          audioEl.onended = () => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            resolve(true);
+          };
+
+          audioEl.onerror = failAndNext;
+
+          try {
+            audioEl.referrerPolicy = 'no-referrer';
+            audioEl.playbackRate = speed;
+            audioEl.src = url;
+            const playPromise = audioEl.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(failAndNext);
+            }
+          } catch (e) {
+            failAndNext();
+          }
+        };
+
+        tryNextEndpoint();
+      });
+    }
+
+    function speakOfflineFallback(cleanText, speed) {
+      return new Promise((resolve) => {
+        try {
+          if (!('speechSynthesis' in window)) {
+            resolve(false);
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = 'zh-CN';
+          utter.rate = speed;
+          const voices = window.speechSynthesis.getVoices();
+          const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('zh'));
+          if (zhVoice) utter.voice = zhVoice;
+          utter.onend = () => resolve(true);
+          utter.onerror = () => resolve(false);
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function speakMandarin(hanzi, btnEl) {
+      const clean = normalizeSpeechText(hanzi);
+      if (!clean) return;
+
+      stopCurrentAudio();
+      const sessionId = activeAudioSessionId;
+      const speed = Number(appSettings.speechRate) || 1.0;
+
+      if (btnEl) {
+        activeSpeakerBtn = btnEl;
+        btnEl.classList.add('speaking-pulse');
+      }
+
+      try {
+        // 1. Coba putar frasa utuh
+        const fullOk = await playSingleSegment(clean, sessionId, speed);
+        if (fullOk || sessionId !== activeAudioSessionId) {
+          if (sessionId === activeAudioSessionId) clearSpeakerPulse();
+          return;
+        }
+
+        // 2. Jika frasa panjang (>= 3 karakter) gagal di semua endpoint, pecah per 2 karakter
+        const compactChars = clean.replace(/[\s，]+/g, '');
+        if (compactChars.length >= 3) {
+          const chunks = [];
+          for (let i = 0; i < compactChars.length; i += 2) {
+            chunks.push(compactChars.slice(i, i + 2));
+          }
+          let chunkSuccessCount = 0;
+          for (const chunk of chunks) {
+            if (sessionId !== activeAudioSessionId) return;
+            const ok = await playSingleSegment(chunk, sessionId, speed);
+            if (ok) chunkSuccessCount++;
+          }
+          if (chunkSuccessCount > 0) {
+            if (sessionId === activeAudioSessionId) clearSpeakerPulse();
+            return;
+          }
+        }
+
+        // 3. Cadangan terakhir offline Web Speech API
+        if (sessionId === activeAudioSessionId) {
+          await speakOfflineFallback(clean, speed);
+        }
+      } finally {
+        if (sessionId === activeAudioSessionId) {
+          clearSpeakerPulse();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. PARSING DATASET HSK 1–4 (1.196 KATA) & STORAGE + FIRESTORE
+    // =========================================================================
+    function buildInitialVocabObjects() {
+      const result = [];
+      let globalIdx = 0;
+
+      HSK_DATA_PACKS.forEach((pack) => {
+        const lines = pack.raw
+          .split('\n')
+          .map(line => line.trim())
+          .filter(Boolean);
+
+        lines.forEach((line) => {
+          const parts = line.split('|');
+          if (parts.length < 3) return;
+          globalIdx++;
+          const levelSlug = pack.category.toLowerCase().replace(/\s+/g, '');
+          result.push({
+            id: `${levelSlug}_${String(globalIdx).padStart(4, '0')}`,
+            category: pack.category,
+            hanzi: parts[0].trim(),
+            pinyin: parts[1].trim(),
+            meaning: parts[2].trim(),
+            createdAt: null,
+            order: globalIdx
+          });
+        });
+      });
+
+      return result;
+    }
+
+    function loadLocalState() {
+      INITIAL_VOCAB = buildInitialVocabObjects();
+
+      try {
+        const savedSettings = JSON.parse(localStorage.getItem(LS_SETTINGS_KEY));
+        if (savedSettings && typeof savedSettings === 'object') {
+          appSettings = { ...appSettings, ...savedSettings };
+        }
+      } catch (e) {}
+
+      try {
+        const savedProgress = JSON.parse(localStorage.getItem(LS_PROGRESS_KEY));
+        if (savedProgress && typeof savedProgress === 'object') {
+          userProgress = savedProgress;
+        }
+      } catch (e) {}
+
+      try {
+        const savedVocab = JSON.parse(localStorage.getItem(LS_VOCAB_KEY));
+        if (Array.isArray(savedVocab) && savedVocab.length > 0) {
+          vocabList = savedVocab;
+        } else {
+          vocabList = [...INITIAL_VOCAB];
+          localStorage.setItem(LS_VOCAB_KEY, JSON.stringify(vocabList));
+        }
+      } catch (err) {
+        vocabList = [...INITIAL_VOCAB];
+      }
+    }
+
+    function saveLocalVocab() {
+      try {
+        localStorage.setItem(LS_VOCAB_KEY, JSON.stringify(vocabList));
+      } catch (e) {}
+    }
+
+    function saveLocalProgress() {
+      try {
+        localStorage.setItem(LS_PROGRESS_KEY, JSON.stringify(userProgress));
+      } catch (e) {}
+      updateGlobalProgressUI();
+    }
+
+    function saveLocalSettings() {
+      try {
+        localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(appSettings));
+      } catch (e) {}
+    }
+
+    function updateSyncStatusUI(connected, labelText) {
+      const badge = document.getElementById('syncBadge');
+      const dot = document.getElementById('syncDot');
+      const text = document.getElementById('syncText');
+      const adminPill = document.getElementById('adminCloudStatusPill');
+
+      if (connected) {
+        if (badge) {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 shrink-0';
+        }
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+        if (text) text.textContent = labelText || 'Cloud Sync';
+        if (adminPill) {
+          adminPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+          adminPill.textContent = `● ${labelText || 'Cloud Sync'}`;
+        }
+      } else {
+        if (badge) {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 shrink-0';
+        }
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+        if (text) text.textContent = labelText || 'Lokal';
+        if (adminPill) {
+          adminPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30';
+          adminPill.textContent = `● ${labelText || 'Lokal'}`;
+        }
+      }
+    }
+
+    function isValidFirebaseConfig(cfg) {
+      if (!cfg || typeof cfg !== 'object') return false;
+      if (!cfg.apiKey || !cfg.projectId) return false;
+      if (String(cfg.apiKey).includes('ISI_') || String(cfg.projectId).includes('ISI_')) return false;
+      return true;
+    }
+
+    function getActiveFirebaseConfig() {
+      try {
+        const stored = localStorage.getItem(LS_FIREBASE_CONFIG_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (isValidFirebaseConfig(parsed)) return parsed;
+        }
+      } catch (e) {}
+      if (isValidFirebaseConfig(DEFAULT_FIREBASE_CONFIG)) {
+        return DEFAULT_FIREBASE_CONFIG;
+      }
+      return null;
+    }
+
+    function parseFirebaseConfigText(rawText) {
+      if (!rawText || !rawText.trim()) return null;
+      let text = rawText.trim();
+
+      const firstBrace = text.indexOf('{');
+      const lastBrace = text.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        text = text.slice(firstBrace, lastBrace + 1);
+      }
+
+      try {
+        const direct = JSON.parse(text);
+        if (isValidFirebaseConfig(direct)) return direct;
+      } catch (e) {}
+
+      try {
+        const normalized = text
+          .replace(/\/\/.*$/gm, '')
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":')
+          .replace(/:\s*'([^']*)'/g, ': "$1"')
+          .replace(/,\s*([}\]])/g, '$1');
+        const parsed = JSON.parse(normalized);
+        if (isValidFirebaseConfig(parsed)) return parsed;
+      } catch (e) {}
+
+      return null;
+    }
+
+    function disconnectFirestore() {
+      if (typeof firestoreUnsubscribe === 'function') {
+        try { firestoreUnsubscribe(); } catch (e) {}
+        firestoreUnsubscribe = null;
+      }
+      firestoreDb = null;
+      updateSyncStatusUI(false, 'Lokal');
+    }
+
+    function initCloudSync() {
+      disconnectFirestore();
+
+      const config = getActiveFirebaseConfig();
+      if (!config || typeof firebase === 'undefined' || !firebase.apps) {
+        updateSyncStatusUI(false, 'Lokal');
+        return;
+      }
+
+      try {
+        let appInstance;
+        if (firebase.apps.length > 0) {
+          appInstance = firebase.app();
+          if (appInstance.options && appInstance.options.projectId !== config.projectId) {
+            appInstance = firebase.initializeApp(config, `hsk_app_${Date.now()}`);
+          }
+        } else {
+          appInstance = firebase.initializeApp(config);
+        }
+
+        firestoreDb = firebase.firestore(appInstance);
+        updateSyncStatusUI(true, 'Menghubungkan...');
+
+        firestoreUnsubscribe = firestoreDb
+          .collection(FIRESTORE_COLLECTION)
+          .onSnapshot(
+            (snapshot) => {
+              updateSyncStatusUI(true, 'Cloud Sync');
+              if (!snapshot.empty) {
+                const cloudItems = [];
+                snapshot.forEach((docSnap) => {
+                  const data = docSnap.data();
+                  if (data && data.hanzi) {
+                    cloudItems.push({
+                      id: data.id || docSnap.id,
+                      hanzi: String(data.hanzi || ''),
+                      pinyin: String(data.pinyin || ''),
+                      meaning: String(data.meaning || ''),
+                      category: String(data.category || 'HSK 1'),
+                      createdAt: data.createdAt || null,
+                      order: typeof data.order === 'number' ? data.order : 9999
+                    });
+                  }
+                });
+
+                cloudItems.sort((a, b) => {
+                  if (a.order !== b.order) return a.order - b.order;
+                  return (b.createdAt || 0) - (a.createdAt || 0);
+                });
+
+                vocabList = cloudItems;
+                saveLocalVocab();
+                refreshAllViews();
+                if (!document.getElementById('adminPanelModal').classList.contains('hidden')) {
+                  renderAdminList();
+                }
+              }
+            },
+            () => {
+              updateSyncStatusUI(false, 'Lokal');
+            }
+          );
+      } catch (err) {
+        updateSyncStatusUI(false, 'Lokal');
+      }
+    }
+
+    async function uploadAllLocalToFirestore() {
+      if (!firestoreDb) {
+        showToast('⚠️ Hubungkan konfigurasi Firebase terlebih dahulu!', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnUploadBatchFirestore');
+      if (btn) btn.disabled = true;
+
+      try {
+        const itemsToUpload = vocabList.length > 0 ? vocabList : INITIAL_VOCAB;
+        const CHUNK_SIZE = 400;
+
+        for (let i = 0; i < itemsToUpload.length; i += CHUNK_SIZE) {
+          const chunk = itemsToUpload.slice(i, i + CHUNK_SIZE);
+          const batch = firestoreDb.batch();
+
+          chunk.forEach((item) => {
+            const docRef = firestoreDb.collection(FIRESTORE_COLLECTION).doc(item.id);
+            batch.set(docRef, {
+              id: item.id,
+              hanzi: item.hanzi,
+              pinyin: item.pinyin,
+              meaning: item.meaning,
+              category: item.category,
+              createdAt: item.createdAt || null,
+              order: typeof item.order === 'number' ? item.order : 9999
+            }, { merge: true });
+          });
+
+          await batch.commit();
+        }
+
+        showToast(`☁️ Berhasil mengunggah ${itemsToUpload.length} kosakata HSK ke Firestore!`, 'success');
+      } catch (err) {
+        showToast('❌ Gagal upload ke Firestore. Periksa Rules & koneksi internet.', 'error');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 5. TEMA, KECEPATAN SUARA, NAVIGASI TAB, & STATISTIK PROGRESS
+    // =========================================================================
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (appSettings.theme === 'dark') {
+        html.classList.add('dark');
+        if (icon) icon.textContent = '☀️';
+      } else {
+        html.classList.remove('dark');
+        if (icon) icon.textContent = '🌙';
+      }
+    }
+
+    function toggleTheme() {
+      appSettings.theme = appSettings.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveLocalSettings();
+    }
+
+    function toggleSpeechRate() {
+      const rates = [0.7, 1.0, 1.2];
+      const currentIdx = rates.indexOf(Number(appSettings.speechRate));
+      const nextRate = rates[(currentIdx + 1) % rates.length];
+      appSettings.speechRate = nextRate;
+      const labelEl = document.getElementById('speechRateLabel');
+      if (labelEl) labelEl.textContent = `${nextRate.toFixed(1)}x`;
+      saveLocalSettings();
+
+      const labels = {
+        0.7: 'Lambat (0.7x)',
+        1.0: 'Normal (1.0x)',
+        1.2: 'Cepat (1.2x)'
+      };
+      showToast(`Kecepatan suara: ${labels[nextRate]}`);
+    }
+
+    function switchTab(tabName) {
+      appSettings.activeTab = tabName;
+      saveLocalSettings();
+
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`tab-${tabName}`);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.className = isTarget
+          ? 'nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-extrabold border-b-2 border-cyan-400 text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 transition flex items-center gap-2'
+          : 'nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-cyan-400 transition flex items-center gap-2';
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.className = isTarget
+          ? 'mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-cyan-600 dark:text-cyan-400 bg-cyan-500/15 transition'
+          : 'mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-500 dark:text-slate-400 transition';
+      });
+
+      try {
+        if (tabName === 'flashcard' && fcDeck.length === 0) initFlashcardDeck();
+        if (tabName === 'pasangkan' && document.getElementById('matchHanziCol').children.length === 0) startMatchGame();
+        if (tabName === 'susun' && !buildCurrentItem) nextBuildQuestion();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function getAllCategories() {
+      const catSet = new Set(DEFAULT_CATEGORIES);
+      vocabList.forEach(item => {
+        if (item.category) catSet.add(item.category);
+      });
+      return Array.from(catSet);
+    }
+
+    function populateCategoryDropdowns() {
+      const categories = getAllCategories();
+      const selects = ['fcCategorySelect', 'quizCategorySelect', 'matchCategorySelect', 'buildCategorySelect'];
+      selects.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prevVal = el.value;
+        el.innerHTML = `<option value="ALL">Semua Level (${vocabList.length})</option>` +
+          categories.map(cat => {
+            const count = vocabList.filter(v => v.category === cat).length;
+            return `<option value="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</option>`;
+          }).join('');
+        if (prevVal && (prevVal === 'ALL' || categories.includes(prevVal))) {
+          el.value = prevVal;
+        }
+      });
+
+      const adminCatSelect = document.getElementById('inputCategory');
+      if (adminCatSelect) {
+        adminCatSelect.innerHTML = categories
+          .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+          .join('');
+      }
+    }
+
+    function updateGlobalProgressUI() {
+      const total = vocabList.length;
+      let mastered = 0;
+      let review = 0;
+      let newCount = 0;
+
+      vocabList.forEach(item => {
+        const st = userProgress[item.id];
+        if (st === 'mastered') mastered++;
+        if (st === 'review') review++;
+        if (isItemNew(item)) newCount++;
+      });
+
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      const headerProgressEl = document.getElementById('headerProgressText');
+      if (headerProgressEl) headerProgressEl.textContent = `${mastered}/${total} Hafal`;
+      const progressBarEl = document.getElementById('globalProgressBar');
+      if (progressBarEl) progressBarEl.style.width = `${pct}%`;
+
+      const countAllEl = document.getElementById('countAll');
+      const countNewEl = document.getElementById('countNew');
+      const countReviewEl = document.getElementById('countReview');
+      const countMasteredEl = document.getElementById('countMastered');
+      if (countAllEl) countAllEl.textContent = String(total);
+      if (countNewEl) countNewEl.textContent = String(newCount);
+      if (countReviewEl) countReviewEl.textContent = String(review);
+      if (countMasteredEl) countMasteredEl.textContent = String(mastered);
+    }
+
+    // =========================================================================
+    // 6. TAB 1: KAMUS HSK 1–4, PAGINASI (+60), & FULL-SCREEN CARD
+    // =========================================================================
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPillsContainer');
+      if (!container) return;
+      const categories = getAllCategories();
+      const current = appSettings.selectedCategory || 'ALL';
+
+      const allActive = current === 'ALL';
+      let html = `
+        <button data-action="filter-category" data-cat="ALL"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition ${
+            allActive
+              ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
+              : 'bg-cyan-50/70 dark:bg-[#132640] text-slate-700 dark:text-slate-300 border-cyan-200 dark:border-[#1e3a5f] hover:border-cyan-400'
+          }">
+          Semua (${vocabList.length})
+        </button>
+      `;
+
+      categories.forEach(cat => {
+        const count = vocabList.filter(v => v.category === cat).length;
+        const active = current === cat;
+        html += `
+          <button data-action="filter-category" data-cat="${escapeHtml(cat)}"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition ${
+              active
+                ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
+                : 'bg-cyan-50/70 dark:bg-[#132640] text-slate-700 dark:text-slate-300 border-cyan-200 dark:border-[#1e3a5f] hover:border-cyan-400'
+            }">
+            ${escapeHtml(cat)} (${count})
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function updateStatusPillsUI() {
+      const current = appSettings.statusFilter || 'all';
+      document.querySelectorAll('.status-pill').forEach(btn => {
+        const active = btn.dataset.status === current;
+        btn.className = active
+          ? 'status-pill px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-400 transition'
+          : 'status-pill px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 bg-cyan-50/50 dark:bg-[#132640]/70 text-slate-600 dark:text-slate-400 border border-transparent hover:border-cyan-500/40 transition';
+      });
+    }
+
+    function setCategoryFilter(cat) {
+      appSettings.selectedCategory = cat || 'ALL';
+      currentDisplayLimit = PAGE_SIZE;
+      saveLocalSettings();
+      renderCategoryPills();
+      renderKamus();
+    }
+
+    function setStatusFilter(status) {
+      appSettings.statusFilter = status || 'all';
+      currentDisplayLimit = PAGE_SIZE;
+      saveLocalSettings();
+      updateStatusPillsUI();
+      renderKamus();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      currentDisplayLimit = PAGE_SIZE;
+      renderKamus();
+    }
+
+    function resetFilters() {
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      appSettings.selectedCategory = 'ALL';
+      appSettings.statusFilter = 'all';
+      currentDisplayLimit = PAGE_SIZE;
+      saveLocalSettings();
+      renderCategoryPills();
+      updateStatusPillsUI();
+      renderKamus();
+    }
+
+    function loadMoreKamus() {
+      currentDisplayLimit += PAGE_SIZE;
+      renderKamus();
+    }
+
+    function toggleMastery(id) {
+      if (!id) return;
+      if (userProgress[id] === 'mastered') {
+        delete userProgress[id];
+        showToast('Status hafalan dibatalkan');
+      } else {
+        userProgress[id] = 'mastered';
+        showToast('✅ Ditandai Sudah Hafal!', 'success');
+      }
+      saveLocalProgress();
+      renderKamus();
+    }
+
+    function renderKamus() {
+      const grid = document.getElementById('kamusGrid');
+      const emptyEl = document.getElementById('kamusEmpty');
+      const countEl = document.getElementById('kamusResultCount');
+      const loadMoreWrap = document.getElementById('kamusLoadMoreWrap');
+      const loadMoreBtn = document.getElementById('btnLoadMoreKamus');
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (!grid) return;
+
+      const rawQuery = searchInput ? searchInput.value.trim() : '';
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', rawQuery.length === 0);
+      }
+
+      const qLower = rawQuery.toLowerCase();
+      const qNoTone = normalizePinyin(rawQuery);
+      const catFilter = appSettings.selectedCategory || 'ALL';
+      const stFilter = appSettings.statusFilter || 'all';
+
+      filteredVocab = vocabList.filter(item => {
+        if (catFilter !== 'ALL' && item.category !== catFilter) return false;
+
+        const st = userProgress[item.id];
+        if (stFilter === 'new' && !isItemNew(item)) return false;
+        if (stFilter === 'review' && st !== 'review') return false;
+        if (stFilter === 'mastered' && st !== 'mastered') return false;
+
+        if (!rawQuery) return true;
+
+        const matchHanzi = item.hanzi.includes(rawQuery);
+        const matchPinyinRaw = item.pinyin.toLowerCase().includes(qLower);
+        const matchPinyinPlain = qNoTone.length > 0 && normalizePinyin(item.pinyin).includes(qNoTone);
+        const matchMeaning = item.meaning.toLowerCase().includes(qLower);
+        return matchHanzi || matchPinyinRaw || matchPinyinPlain || matchMeaning;
+      });
+
+      const visibleSlice = filteredVocab.slice(0, currentDisplayLimit);
+
+      if (countEl) {
+        if (filteredVocab.length > visibleSlice.length) {
+          countEl.textContent = `Menampilkan ${visibleSlice.length} dari ${filteredVocab.length} kosakata`;
+        } else {
+          countEl.textContent = `Menampilkan ${filteredVocab.length} kosakata`;
+        }
+      }
+
+      if (loadMoreWrap && loadMoreBtn) {
+        const remaining = filteredVocab.length - visibleSlice.length;
+        if (remaining > 0) {
+          loadMoreWrap.classList.remove('hidden');
+          const nextBatch = Math.min(PAGE_SIZE, remaining);
+          loadMoreBtn.textContent = `Muat Lebih Banyak (+${nextBatch}) • Sisa ${remaining}`;
+        } else {
+          loadMoreWrap.classList.add('hidden');
+        }
+      }
+
+      if (filteredVocab.length === 0) {
+        grid.innerHTML = '';
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add('hidden');
+
+      grid.innerHTML = visibleSlice.map(item => {
+        const isMastered = userProgress[item.id] === 'mastered';
+        const isReview = userProgress[item.id] === 'review';
+        const itemIsNew = isItemNew(item);
+
+        return `
+          <div class="vocab-card bg-white dark:bg-[#0d1b2e] rounded-2xl p-4 border ${
+            isMastered
+              ? 'border-emerald-500/45'
+              : isReview
+              ? 'border-amber-500/45'
+              : 'border-cyan-200 dark:border-[#1e3a5f]'
+          } hover:border-cyan-400/70 shadow-sm flex flex-col justify-between gap-3 transition">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">
+                    ${escapeHtml(item.category)}
+                  </span>
+                  ${itemIsNew ? '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-black bg-amber-400 text-slate-950">NEW</span>' : ''}
+                  ${isReview ? '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/20 text-rose-400">🔥 Ulangi</span>' : ''}
+                </div>
+
+                <button data-action="speak-item" data-id="${escapeHtml(item.id)}" title="Putar Suara Mandarin"
+                  class="w-9 h-9 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-600 dark:text-cyan-300 hover:text-slate-950 border border-cyan-500/30 flex items-center justify-center text-base shrink-0 transition active:scale-90">
+                  🔊
+                </button>
+              </div>
+
+              <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white hanzi-font tracking-wide leading-snug">
+                ${escapeHtml(item.hanzi)}
+              </div>
+              <div class="text-sm sm:text-base font-semibold text-cyan-600 dark:text-cyan-400 mt-0.5">
+                ${escapeHtml(item.pinyin)}
+              </div>
+              <div class="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-200 mt-1.5 leading-snug">
+                ${escapeHtml(item.meaning)}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-2.5 border-t border-cyan-100 dark:border-[#1e3a5f]/80">
+              <button data-action="toggle-master" data-id="${escapeHtml(item.id)}"
+                class="flex-1 whitespace-nowrap py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+                  isMastered
+                    ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/40'
+                    : 'bg-cyan-50/80 dark:bg-[#132640] text-slate-600 dark:text-slate-300 hover:border-cyan-400 border border-transparent'
+                }">
+                <span>${isMastered ? '✅' : '⭕'}</span>
+                <span>${isMastered ? 'Sudah Hafal' : 'Tandai Hafal'}</span>
+              </button>
+
+              <button data-action="open-fullscreen" data-id="${escapeHtml(item.id)}" aria-label="Layar Penuh" title="Layar Penuh"
+                class="w-10 h-10 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-700 dark:text-cyan-300 hover:text-slate-950 border border-cyan-500/30 flex items-center justify-center shrink-0 transition active:scale-95">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+                  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openFullScreenCard(id) {
+      const targetId = id || (filteredVocab[0] && filteredVocab[0].id) || (vocabList[0] && vocabList[0].id);
+      const item = vocabList.find(v => v.id === targetId);
+      if (!item) return;
+
+      currentFsId = item.id;
+      document.getElementById('fsCategoryBadge').textContent = item.category;
+      document.getElementById('fsHanzi').textContent = item.hanzi;
+      document.getElementById('fsPinyin').textContent = item.pinyin;
+      document.getElementById('fsMeaning').textContent = item.meaning;
+      document.getElementById('fullScreenModal').classList.remove('hidden');
+    }
+
+    function closeFullScreenCard() {
+      stopCurrentAudio();
+      document.getElementById('fullScreenModal').classList.add('hidden');
+      currentFsId = null;
+    }
+
+    function navigateFullScreen(delta) {
+      const list = filteredVocab.length > 0 ? filteredVocab : vocabList;
+      if (list.length === 0) return;
+      const idx = list.findIndex(v => v.id === currentFsId);
+      const nextIdx = idx === -1 ? 0 : (idx + delta + list.length) % list.length;
+      openFullScreenCard(list[nextIdx].id);
+    }
+
+    // =========================================================================
+    // 7. TAB 2: FLASHCARD 3D FLIP & SPACED REPETITION
+    // =========================================================================
+    function initFlashcardDeck() {
+      const catEl = document.getElementById('fcCategorySelect');
+      const filterEl = document.getElementById('fcFilterSelect');
+      const cat = catEl ? catEl.value : 'ALL';
+      const filter = filterEl ? filterEl.value : 'all';
+
+      let pool = vocabList.filter(item => {
+        if (cat !== 'ALL' && item.category !== cat) return false;
+        const st = userProgress[item.id];
+        if (filter === 'unmastered' && st === 'mastered') return false;
+        if (filter === 'review' && st !== 'review') return false;
+        if (filter === 'new' && !isItemNew(item)) return false;
+        return true;
+      });
+
+      if (pool.length === 0) {
+        pool = cat === 'ALL' ? [...vocabList] : vocabList.filter(v => v.category === cat);
+      }
+
+      fcDeck = pool;
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcardDeck() {
+      fcDeck = shuffleArray(fcDeck);
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+      showToast('🔀 Kartu diacak!');
+    }
+
+    function toggleFcOption(optKey) {
+      if (!optKey || !(optKey in fcOptions)) return;
+      fcOptions[optKey] = !fcOptions[optKey];
+
+      const btnMap = {
+        hidePinyin: 'btnHidePinyin',
+        hideHanzi: 'btnHideHanzi',
+        autoAudio: 'btnAutoAudio'
+      };
+      const btn = document.getElementById(btnMap[optKey]);
+      if (btn) {
+        btn.className = fcOptions[optKey]
+          ? 'px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition bg-cyan-500 text-slate-950 border-cyan-400'
+          : 'px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-cyan-50/70 dark:bg-[#132640] border-cyan-200 dark:border-[#1e3a5f]';
+      }
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (fcDeck.length === 0) return;
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      const card = fcDeck[fcIndex];
+
+      const inner = document.getElementById('fcCardInner');
+      if (inner) {
+        inner.classList.toggle('rotate-y-180', fcFlipped);
+      }
+
+      document.getElementById('fcCounterText').textContent = `Kartu ${fcIndex + 1} / ${fcDeck.length}`;
+      document.getElementById('fcSessionStats').textContent = `Hafal Sesi Ini: ${fcSessionMastered}`;
+
+      document.getElementById('fcFrontCategory').textContent = card.category;
+      document.getElementById('fcBackCategory').textContent = card.category;
+
+      const frontHanziEl = document.getElementById('fcFrontHanzi');
+      const frontPinyinEl = document.getElementById('fcFrontPinyin');
+      const hintEl = document.getElementById('fcHiddenHint');
+
+      frontHanziEl.textContent = fcOptions.hideHanzi ? '• • •' : card.hanzi;
+      frontPinyinEl.textContent = fcOptions.hidePinyin ? '••••••' : card.pinyin;
+      hintEl.classList.toggle('hidden', !(fcOptions.hideHanzi || fcOptions.hidePinyin));
+
+      document.getElementById('fcBackMeaning').textContent = card.meaning;
+      document.getElementById('fcBackHanzi').textContent = card.hanzi;
+      document.getElementById('fcBackPinyin').textContent = card.pinyin;
+
+      if (fcOptions.autoAudio && !fcFlipped) {
+        speakMandarin(card.hanzi);
+      }
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      const inner = document.getElementById('fcCardInner');
+      if (inner) {
+        inner.classList.toggle('rotate-y-180', fcFlipped);
+      }
+    }
+
+    function rateFlashcard(isMastered) {
+      if (fcDeck.length === 0) return;
+      const currentCard = fcDeck[fcIndex];
+
+      if (isMastered) {
+        userProgress[currentCard.id] = 'mastered';
+        fcSessionMastered++;
+        saveLocalProgress();
+        renderKamus();
+        fcDeck.splice(fcIndex, 1);
+        if (fcDeck.length === 0) {
+          showToast('🎉 Semua kartu di dek ini sudah hafal!', 'success');
+          initFlashcardDeck();
+          return;
+        }
+        if (fcIndex >= fcDeck.length) fcIndex = 0;
+      } else {
+        userProgress[currentCard.id] = 'review';
+        saveLocalProgress();
+        renderKamus();
+        const [removed] = fcDeck.splice(fcIndex, 1);
+        const insertPos = Math.min(fcIndex + 2, fcDeck.length);
+        fcDeck.splice(insertPos, 0, removed);
+        if (fcIndex >= fcDeck.length) fcIndex = 0;
+        showToast('🔥 Kartu dijadwalkan ulang 3 giliran lagi');
+      }
+
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    // =========================================================================
+    // 8. TAB 3: KUIS CEPAT (PILIHAN GANDA + AUDIO QUIZ)
+    // =========================================================================
+    function selectQuizDir(dir) {
+      quizDirection = dir || 'hanzi-to-id';
+      document.querySelectorAll('.quiz-dir-btn').forEach(btn => {
+        const active = btn.dataset.dir === quizDirection;
+        btn.className = active
+          ? 'quiz-dir-btn p-3 rounded-xl border-2 border-cyan-400 bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 text-center text-xs font-extrabold transition'
+          : 'quiz-dir-btn p-3 rounded-xl border border-cyan-200 dark:border-[#1e3a5f] bg-cyan-50/60 dark:bg-[#132640] text-slate-600 dark:text-slate-300 text-center text-xs font-bold transition';
+      });
+    }
+
+    function startQuiz(customPool) {
+      const catEl = document.getElementById('quizCategorySelect');
+      const countEl = document.getElementById('quizCountSelect');
+      const cat = catEl ? catEl.value : 'ALL';
+      const countVal = countEl ? countEl.value : '10';
+
+      let basePool = Array.isArray(customPool) && customPool.length > 0
+        ? customPool
+        : (cat === 'ALL' ? [...vocabList] : vocabList.filter(v => v.category === cat));
+
+      if (basePool.length < 4) {
+        basePool = [...vocabList];
+      }
+
+      const shuffled = shuffleArray(basePool);
+      const limit = Math.min(parseInt(countVal, 10) || 10, shuffled.length);
+      const selectedItems = shuffled.slice(0, limit);
+
+      quizQuestions = selectedItems.map(item => {
+        const distractors = shuffleArray(vocabList.filter(v => v.id !== item.id)).slice(0, 3);
+        const options = shuffleArray([item, ...distractors]);
+        return { item, options, dir: quizDirection };
+      });
+
+      quizCurrentIdx = 0;
+      quizScore = 0;
+      quizStreak = 0;
+      quizWrongItems = [];
+      quizLocked = false;
+
+      document.getElementById('quizSetupCard').classList.add('hidden');
+      document.getElementById('quizResultCard').classList.add('hidden');
+      document.getElementById('quizPlayCard').classList.remove('hidden');
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[quizCurrentIdx];
+      if (!q) return;
+      quizLocked = false;
+
+      document.getElementById('quizProgressLabel').textContent = `Soal ${quizCurrentIdx + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizScoreLabel').textContent = `Skor: ${quizScore}`;
+
+      const streakBadge = document.getElementById('quizStreakBadge');
+      if (quizStreak >= 2) {
+        streakBadge.textContent = `🔥 ${quizStreak}x Combo!`;
+        streakBadge.classList.remove('hidden');
+      } else {
+        streakBadge.classList.add('hidden');
+      }
+
+      const hintEl = document.getElementById('quizPromptHint');
+      const mainEl = document.getElementById('quizPromptMain');
+      const subEl = document.getElementById('quizPromptSub');
+      const speakBtn = document.getElementById('quizSpeakBtn');
+      const optsGrid = document.getElementById('quizOptionsGrid');
+
+      if (q.dir === 'hanzi-to-id') {
+        hintEl.textContent = 'Pilih arti bahasa Indonesia yang tepat';
+        mainEl.textContent = q.item.hanzi;
+        mainEl.className = 'text-4xl sm:text-5xl font-black text-slate-900 dark:text-white hanzi-font py-2';
+        subEl.textContent = q.item.pinyin;
+        subEl.classList.remove('hidden');
+        speakBtn.classList.remove('hidden');
+      } else if (q.dir === 'id-to-hanzi') {
+        hintEl.textContent = 'Pilih karakter Hanzi yang sesuai';
+        mainEl.textContent = q.item.meaning;
+        mainEl.className = 'text-2xl sm:text-3xl font-black text-slate-900 dark:text-white py-2';
+        subEl.classList.add('hidden');
+        speakBtn.classList.add('hidden');
+      } else {
+        hintEl.textContent = 'Dengarkan audio Mandarin lalu pilih artinya';
+        mainEl.textContent = '🎧 Dengarkan Suara';
+        mainEl.className = 'text-2xl sm:text-3xl font-black text-cyan-400 py-2';
+        subEl.classList.add('hidden');
+        speakBtn.classList.remove('hidden');
+        speakMandarin(q.item.hanzi, speakBtn);
+      }
+
+      optsGrid.innerHTML = q.options.map((opt, idx) => {
+        const label = q.dir === 'id-to-hanzi'
+          ? `<span class="text-xl font-black hanzi-font mr-2">${escapeHtml(opt.hanzi)}</span> <span class="text-xs text-cyan-500">(${escapeHtml(opt.pinyin)})</span>`
+          : escapeHtml(opt.meaning);
+
+        return `
+          <button data-action="quiz-answer" data-id="${escapeHtml(opt.id)}"
+            class="quiz-opt-btn w-full p-3.5 rounded-2xl bg-cyan-50/70 dark:bg-[#132640] hover:border-cyan-400 border-2 border-cyan-200 dark:border-[#1e3a5f] text-left font-bold text-sm flex items-center gap-3 transition">
+            <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-extrabold text-xs flex items-center justify-center shrink-0">
+              ${String.fromCharCode(65 + idx)}
+            </span>
+            <span class="flex-1">${label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function submitQuizAnswer(selectedId) {
+      if (quizLocked) return;
+      quizLocked = true;
+
+      const q = quizQuestions[quizCurrentIdx];
+      const isCorrect = selectedId === q.item.id;
+
+      document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        const optId = btn.dataset.id;
+        if (optId === q.item.id) {
+          btn.className = 'quiz-opt-btn w-full p-3.5 rounded-2xl bg-emerald-500/25 border-2 border-emerald-400 text-emerald-700 dark:text-emerald-200 text-left font-extrabold text-sm flex items-center gap-3';
+        } else if (optId === selectedId && !isCorrect) {
+          btn.className = 'quiz-opt-btn w-full p-3.5 rounded-2xl bg-rose-500/25 border-2 border-rose-500 text-rose-700 dark:text-rose-200 text-left font-bold text-sm flex items-center gap-3';
+        }
+      });
+
+      if (isCorrect) {
+        quizScore++;
+        quizStreak++;
+      } else {
+        quizStreak = 0;
+        quizWrongItems.push(q.item);
+        userProgress[q.item.id] = 'review';
+        saveLocalProgress();
+      }
+
+      setTimeout(() => {
+        quizCurrentIdx++;
+        if (quizCurrentIdx < quizQuestions.length) {
+          renderQuizQuestion();
+        } else {
+          showQuizResult();
+        }
+      }, 950);
+    }
+
+    function showQuizResult() {
+      document.getElementById('quizPlayCard').classList.add('hidden');
+      document.getElementById('quizResultCard').classList.remove('hidden');
+
+      const total = quizQuestions.length;
+      const pct = total > 0 ? Math.round((quizScore / total) * 100) : 0;
+      document.getElementById('quizFinalScore').textContent = `${quizScore} / ${total}`;
+      document.getElementById('quizFinalPercent').textContent = `Akurasi ${pct}%`;
+
+      const retryBtn = document.getElementById('btnRetryWrong');
+      const wrongListEl = document.getElementById('quizWrongList');
+
+      if (quizWrongItems.length > 0) {
+        retryBtn.classList.remove('hidden');
+        wrongListEl.innerHTML = `<p class="text-xs font-bold text-rose-400 mb-1">Perlu dipelajari lagi (${quizWrongItems.length}):</p>` +
+          quizWrongItems.map(item => `
+            <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-between text-xs">
+              <div>
+                <span class="font-black hanzi-font text-base mr-1.5">${escapeHtml(item.hanzi)}</span>
+                <span class="text-cyan-400">${escapeHtml(item.pinyin)}</span> — ${escapeHtml(item.meaning)}
+              </div>
+              <button data-action="speak-item" data-id="${escapeHtml(item.id)}" class="px-2 py-1 rounded-lg bg-cyan-500/20 text-cyan-300">🔊</button>
+            </div>
+          `).join('');
+      } else {
+        retryBtn.classList.add('hidden');
+        wrongListEl.innerHTML = `<p class="text-xs font-bold text-emerald-400 text-center">Sempurna! Tidak ada jawaban yang salah.</p>`;
+      }
+      renderKamus();
+    }
+
+    function resetQuizUI() {
+      document.getElementById('quizResultCard').classList.add('hidden');
+      document.getElementById('quizPlayCard').classList.add('hidden');
+      document.getElementById('quizSetupCard').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 9. TAB 4: PASANGKAN KARTU (MATCHING GAME 6 PASANG)
+    // =========================================================================
+    function startMatchGame() {
+      if (matchInterval) {
+        clearInterval(matchInterval);
+        matchInterval = null;
+      }
+
+      const catEl = document.getElementById('matchCategorySelect');
+      const cat = catEl ? catEl.value : 'ALL';
+      let pool = cat === 'ALL' ? [...vocabList] : vocabList.filter(v => v.category === cat);
+      if (pool.length < 6) pool = [...vocabList];
+
+      const pairs = shuffleArray(pool).slice(0, 6);
+      const leftTiles = shuffleArray(pairs);
+      const rightTiles = shuffleArray(pairs);
+
+      matchSelectedHanzi = null;
+      matchSelectedMeaning = null;
+      matchSolved = 0;
+      matchSeconds = 0;
+
+      document.getElementById('matchSolvedCount').textContent = '0';
+      document.getElementById('matchTimer').textContent = '00:00';
+
+      matchInterval = setInterval(() => {
+        matchSeconds++;
+        const mins = String(Math.floor(matchSeconds / 60)).padStart(2, '0');
+        const secs = String(matchSeconds % 60).padStart(2, '0');
+        const timerEl = document.getElementById('matchTimer');
+        if (timerEl) timerEl.textContent = `${mins}:${secs}`;
+      }, 1000);
+
+      const hanziCol = document.getElementById('matchHanziCol');
+      const meaningCol = document.getElementById('matchMeaningCol');
+
+      hanziCol.innerHTML = leftTiles.map(item => `
+        <button data-action="match-pick" data-side="hanzi" data-id="${escapeHtml(item.id)}"
+          class="match-tile w-full min-h-[64px] p-3 rounded-2xl bg-white dark:bg-[#0d1b2e] border-2 border-cyan-200 dark:border-[#1e3a5f] hover:border-cyan-400 text-center transition flex flex-col items-center justify-center">
+          <span class="text-xl sm:text-2xl font-black hanzi-font">${escapeHtml(item.hanzi)}</span>
+        </button>
+      `).join('');
+
+      meaningCol.innerHTML = rightTiles.map(item => `
+        <button data-action="match-pick" data-side="meaning" data-id="${escapeHtml(item.id)}"
+          class="match-tile w-full min-h-[64px] p-3 rounded-2xl bg-white dark:bg-[#0d1b2e] border-2 border-cyan-200 dark:border-[#1e3a5f] hover:border-cyan-400 text-center text-xs sm:text-sm font-bold transition flex items-center justify-center">
+          ${escapeHtml(item.meaning)}
+        </button>
+      `).join('');
+    }
+
+    function selectMatchTile(side, id, el) {
+      if (!el || el.disabled) return;
+
+      if (side === 'hanzi') {
+        document.querySelectorAll('[data-side="hanzi"]:not([disabled])').forEach(btn => {
+          btn.classList.remove('border-cyan-400', 'bg-cyan-500/20');
+        });
+        el.classList.add('border-cyan-400', 'bg-cyan-500/20');
+        matchSelectedHanzi = { id, el };
+        const item = vocabList.find(v => v.id === id);
+        if (item) speakMandarin(item.hanzi);
+      } else {
+        document.querySelectorAll('[data-side="meaning"]:not([disabled])').forEach(btn => {
+          btn.classList.remove('border-cyan-400', 'bg-cyan-500/20');
+        });
+        el.classList.add('border-cyan-400', 'bg-cyan-500/20');
+        matchSelectedMeaning = { id, el };
+      }
+
+      if (matchSelectedHanzi && matchSelectedMeaning) {
+        const h = matchSelectedHanzi;
+        const m = matchSelectedMeaning;
+        matchSelectedHanzi = null;
+        matchSelectedMeaning = null;
+
+        if (h.id === m.id) {
+          h.el.disabled = true;
+          m.el.disabled = true;
+          h.el.className = 'match-tile w-full min-h-[64px] p-3 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-600 dark:text-emerald-300 text-center flex flex-col items-center justify-center opacity-80';
+          m.el.className = 'match-tile w-full min-h-[64px] p-3 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-600 dark:text-emerald-300 text-center text-xs sm:text-sm font-bold flex items-center justify-center opacity-80';
+          matchSolved++;
+          document.getElementById('matchSolvedCount').textContent = String(matchSolved);
+
+          if (matchSolved === 6) {
+            if (matchInterval) clearInterval(matchInterval);
+            showToast(`🎉 Selesai dalam ${document.getElementById('matchTimer').textContent}!`, 'success');
+          }
+        } else {
+          h.el.classList.add('border-rose-500', 'bg-rose-500/20', 'animate-shake');
+          m.el.classList.add('border-rose-500', 'bg-rose-500/20', 'animate-shake');
+          setTimeout(() => {
+            h.el.classList.remove('border-cyan-400', 'bg-cyan-500/20', 'border-rose-500', 'bg-rose-500/20', 'animate-shake');
+            m.el.classList.remove('border-cyan-400', 'bg-cyan-500/20', 'border-rose-500', 'bg-rose-500/20', 'animate-shake');
+          }, 420);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 10. TAB 5: SUSUN KATA (CHARACTER BUILDER)
+    // =========================================================================
+    function nextBuildQuestion() {
+      const catEl = document.getElementById('buildCategorySelect');
+      const cat = catEl ? catEl.value : 'ALL';
+      const isSimpleHanziWord = (v) => {
+        const chars = Array.from(v.hanzi);
+        return chars.length >= 2 && chars.length <= 5 && chars.every(c => /[\u4e00-\u9fa5]/.test(c));
+      };
+
+      let pool = vocabList.filter(v => (cat === 'ALL' || v.category === cat) && isSimpleHanziWord(v));
+      if (pool.length === 0) {
+        pool = vocabList.filter(isSimpleHanziWord);
+      }
+
+      buildCurrentItem = pool[Math.floor(Math.random() * pool.length)];
+      if (!buildCurrentItem) return;
+
+      const targetChars = Array.from(buildCurrentItem.hanzi);
+      const extraPool = shuffleArray(
+        vocabList
+          .filter(v => v.id !== buildCurrentItem.id)
+          .slice(0, 120)
+          .flatMap(v => Array.from(v.hanzi))
+          .filter(ch => !targetChars.includes(ch) && /[\u4e00-\u9fa5]/.test(ch))
+      );
+      const uniqueExtras = Array.from(new Set(extraPool)).slice(0, Math.max(3, 6 - targetChars.length));
+
+      buildPool = shuffleArray([...targetChars, ...uniqueExtras]);
+      buildSelectedIndices = [];
+      renderBuildUI();
+    }
+
+    function renderBuildUI() {
+      if (!buildCurrentItem) return;
+      document.getElementById('buildCatBadge').textContent = buildCurrentItem.category;
+      document.getElementById('buildTargetMeaning').textContent = buildCurrentItem.meaning;
+      document.getElementById('buildPinyinHint').textContent = buildCurrentItem.pinyin;
+
+      const slotsEl = document.getElementById('buildAnswerSlots');
+      const poolEl = document.getElementById('buildCharPool');
+
+      if (buildSelectedIndices.length === 0) {
+        slotsEl.innerHTML = `<span class="text-xs text-slate-400">Ketuk karakter di bawah untuk menyusun...</span>`;
+      } else {
+        slotsEl.innerHTML = buildSelectedIndices.map((poolIdx, pos) => `
+          <button data-action="build-remove" data-pos="${pos}"
+            class="w-12 h-12 rounded-xl bg-cyan-500 text-slate-950 font-black text-2xl hanzi-font shadow-md flex items-center justify-center">
+            ${escapeHtml(buildPool[poolIdx])}
+          </button>
+        `).join('');
+      }
+
+      poolEl.innerHTML = buildPool.map((ch, idx) => {
+        const used = buildSelectedIndices.includes(idx);
+        return `
+          <button data-action="build-pick" data-idx="${idx}" ${used ? 'disabled' : ''}
+            class="w-13 h-13 px-4 py-2.5 rounded-2xl font-black text-2xl hanzi-font border-2 transition ${
+              used
+                ? 'opacity-25 bg-slate-200 dark:bg-[#132640] border-transparent cursor-not-allowed'
+                : 'bg-white dark:bg-[#0d1b2e] border-cyan-300 dark:border-[#1e3a5f] hover:border-cyan-400 shadow-sm active:scale-90'
+            }">
+            ${escapeHtml(ch)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickBuildChar(poolIdx) {
+      if (!buildCurrentItem || isNaN(poolIdx) || buildSelectedIndices.includes(poolIdx)) return;
+      buildSelectedIndices.push(poolIdx);
+      renderBuildUI();
+
+      const targetLen = Array.from(buildCurrentItem.hanzi).length;
+      if (buildSelectedIndices.length === targetLen) {
+        const builtStr = buildSelectedIndices.map(i => buildPool[i]).join('');
+        if (builtStr === buildCurrentItem.hanzi) {
+          buildScore++;
+          document.getElementById('buildScoreText').textContent = String(buildScore);
+          speakMandarin(buildCurrentItem.hanzi);
+          showToast(`✅ Tepat! ${buildCurrentItem.hanzi} (${buildCurrentItem.pinyin})`, 'success');
+          setTimeout(nextBuildQuestion, 900);
+        } else {
+          const slotsEl = document.getElementById('buildAnswerSlots');
+          slotsEl.classList.add('border-rose-500', 'animate-shake');
+          showToast('❌ Urutan belum tepat, coba lagi!', 'error');
+          setTimeout(() => {
+            slotsEl.classList.remove('border-rose-500', 'animate-shake');
+            buildSelectedIndices = [];
+            renderBuildUI();
+          }, 550);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 11. MODE ADMIN (PIN PROTECTION + CRUD FIRESTORE + CLOUD & BACKUP)
+    // =========================================================================
+    function getAdminPin() {
+      return localStorage.getItem(LS_ADMIN_PIN_KEY) || DEFAULT_ADMIN_PIN;
+    }
+
+    function openAdminGate() {
+      const pinInput = document.getElementById('adminPinInput');
+      if (pinInput) pinInput.value = '';
+      document.getElementById('pinModal').classList.remove('hidden');
+      setTimeout(() => { if (pinInput) pinInput.focus(); }, 100);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+    }
+
+    function verifyAdminPin() {
+      const entered = document.getElementById('adminPinInput').value.trim();
+      if (entered === getAdminPin()) {
+        closePinModal();
+        openAdminPanel();
+      } else {
+        showToast('❌ PIN tidak sesuai', 'error');
+      }
+    }
+
+    function switchAdminSubTab(subtab) {
+      document.getElementById('adminSubTabForm').classList.toggle('hidden', subtab !== 'form');
+      document.getElementById('adminSubTabList').classList.toggle('hidden', subtab !== 'list');
+      document.getElementById('adminSubTabCloud').classList.toggle('hidden', subtab !== 'cloud');
+
+      const map = {
+        form: 'adminTabBtnForm',
+        list: 'adminTabBtnList',
+        cloud: 'adminTabBtnCloud'
+      };
+      Object.entries(map).forEach(([key, btnId]) => {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.className = key === subtab
+          ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 shadow-sm transition'
+          : 'py-2 px-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      });
+
+      if (subtab === 'list') {
+        renderAdminList();
+      }
+    }
+
+    function openAdminPanel() {
+      populateCategoryDropdowns();
+      resetVocabForm();
+      renderAdminList();
+      switchAdminSubTab('form');
+
+      const cfgTextarea = document.getElementById('firebaseConfigInput');
+      const activeCfg = getActiveFirebaseConfig();
+      if (cfgTextarea) {
+        cfgTextarea.value = activeCfg ? JSON.stringify(activeCfg, null, 2) : '';
+      }
+
+      document.getElementById('adminPanelModal').classList.remove('hidden');
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('adminPanelModal').classList.add('hidden');
+    }
+
+    function handleSaveFirebaseConfig() {
+      const raw = document.getElementById('firebaseConfigInput').value;
+      const parsed = parseFirebaseConfigText(raw);
+      if (!parsed) {
+        showToast('❌ Format firebaseConfig tidak valid', 'error');
+        return;
+      }
+
+      try {
+        localStorage.setItem(LS_FIREBASE_CONFIG_KEY, JSON.stringify(parsed));
+      } catch (e) {}
+
+      initCloudSync();
+      showToast('☁️ Konfigurasi Firebase disimpan & dihubungkan!', 'success');
+    }
+
+    function handleResetFirebaseConfig() {
+      try {
+        localStorage.removeItem(LS_FIREBASE_CONFIG_KEY);
+      } catch (e) {}
+      const cfgTextarea = document.getElementById('firebaseConfigInput');
+      if (cfgTextarea) cfgTextarea.value = '';
+      initCloudSync();
+      showToast('🔌 Koneksi cloud diputuskan, kembali ke mode Lokal');
+    }
+
+    function changeAdminPin() {
+      const newPin = document.getElementById('newPinInput').value.trim();
+      if (newPin.length < 4) {
+        showToast('PIN minimal 4 angka', 'error');
+        return;
+      }
+      localStorage.setItem(LS_ADMIN_PIN_KEY, newPin);
+      document.getElementById('newPinInput').value = '';
+      showToast('✅ PIN Admin berhasil diperbarui!', 'success');
+    }
+
+    function resetVocabForm() {
+      document.getElementById('editItemId').value = '';
+      document.getElementById('inputHanzi').value = '';
+      document.getElementById('inputPinyin').value = '';
+      document.getElementById('inputMeaning').value = '';
+      const catSel = document.getElementById('inputCategory');
+      if (catSel && catSel.options.length > 0) catSel.selectedIndex = 0;
+      document.getElementById('formModeTitle').textContent = '➕ Tambah Kosakata Baru';
+      document.getElementById('btnCancelEdit').classList.add('hidden');
+    }
+
+    async function handleSaveVocabForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editItemId').value;
+      const hanzi = document.getElementById('inputHanzi').value.trim();
+      const pinyin = document.getElementById('inputPinyin').value.trim();
+      const meaning = document.getElementById('inputMeaning').value.trim();
+      const category = document.getElementById('inputCategory').value.trim();
+
+      if (!hanzi || !pinyin || !meaning || !category) return;
+
+      const duplicateItem = vocabList.find(v => v.hanzi === hanzi && v.category === category && v.id !== editId);
+      if (duplicateItem) {
+        showToast(`⚠️ Kosakata "${hanzi}" sudah ada di ${duplicateItem.category}!`, 'error');
+        return;
+      }
+
+      if (editId) {
+        const idx = vocabList.findIndex(v => v.id === editId);
+        if (idx !== -1) {
+          const updated = {
+            ...vocabList[idx],
+            hanzi,
+            pinyin,
+            meaning,
+            category
+          };
+          vocabList[idx] = updated;
+          saveLocalVocab();
+
+          if (firestoreDb) {
+            try {
+              await firestoreDb.collection(FIRESTORE_COLLECTION).doc(editId).set(updated, { merge: true });
+            } catch (err) {
+              showToast('⚠️ Tersimpan lokal, gagal sinkron ke Firestore', 'error');
+            }
+          }
+          showToast('✅ Kosakata berhasil diperbarui!', 'success');
+        }
+      } else {
+        const newId = `custom_${Date.now()}`;
+        const newItem = {
+          id: newId,
+          hanzi,
+          pinyin,
+          meaning,
+          category,
+          createdAt: Date.now(),
+          order: 0
+        };
+        vocabList.unshift(newItem);
+        saveLocalVocab();
+
+        if (firestoreDb) {
+          try {
+            await firestoreDb.collection(FIRESTORE_COLLECTION).doc(newId).set(newItem);
+          } catch (err) {
+            showToast('⚠️ Tersimpan lokal, gagal kirim ke Firestore', 'error');
+          }
+        }
+        showToast('🆕 Kosakata baru ditambahkan!', 'success');
+      }
+
+      resetVocabForm();
+      refreshAllViews();
+      renderAdminList();
+    }
+
+    function editVocabFromAdmin(id) {
+      const item = vocabList.find(v => v.id === id);
+      if (!item) return;
+      switchAdminSubTab('form');
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('inputHanzi').value = item.hanzi;
+      document.getElementById('inputPinyin').value = item.pinyin;
+      document.getElementById('inputMeaning').value = item.meaning;
+      document.getElementById('inputCategory').value = item.category;
+      document.getElementById('formModeTitle').textContent = `✏️ Edit Kosakata: ${item.hanzi}`;
+      document.getElementById('btnCancelEdit').classList.remove('hidden');
+    }
+
+    async function deleteVocabFromAdmin(id) {
+      vocabList = vocabList.filter(v => v.id !== id);
+      saveLocalVocab();
+
+      if (firestoreDb) {
+        try {
+          await firestoreDb.collection(FIRESTORE_COLLECTION).doc(id).delete();
+        } catch (err) {
+          showToast('⚠️ Terhapus lokal, gagal hapus di Firestore', 'error');
+        }
+      }
+
+      refreshAllViews();
+      renderAdminList();
+      showToast('🗑️ Kosakata dihapus');
+    }
+
+    function resetDefaultVocab() {
+      vocabList = [...INITIAL_VOCAB];
+      saveLocalVocab();
+      refreshAllViews();
+      renderAdminList();
+      showToast(`↺ ${INITIAL_VOCAB.length} kosakata HSK bawaan dipulihkan!`, 'success');
+    }
+
+    function renderAdminList() {
+      const searchEl = document.getElementById('adminSearchInput');
+      const listEl = document.getElementById('adminVocabList');
+      if (!listEl) return;
+
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const qNoTone = normalizePinyin(q);
+      const items = vocabList.filter(v =>
+        !q ||
+        v.hanzi.includes(q) ||
+        v.pinyin.toLowerCase().includes(q) ||
+        (qNoTone && normalizePinyin(v.pinyin).includes(qNoTone)) ||
+        v.meaning.toLowerCase().includes(q) ||
+        v.category.toLowerCase().includes(q)
+      ).slice(0, 120);
+
+      listEl.innerHTML = items.map(item => `
+        <div class="p-3 flex items-center justify-between gap-2 text-xs hover:bg-cyan-50/60 dark:hover:bg-[#132640]/60">
+          <div class="min-w-0">
+            <div class="font-bold truncate">
+              <span class="text-base hanzi-font mr-1.5">${escapeHtml(item.hanzi)}</span>
+              <span class="text-cyan-500">${escapeHtml(item.pinyin)}</span>
+              ${isItemNew(item) ? '<span class="ml-1 px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 text-[9px] font-black">NEW</span>' : ''}
+            </div>
+            <div class="text-slate-500 truncate">${escapeHtml(item.meaning)} • <span class="italic">${escapeHtml(item.category)}</span></div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-action="admin-edit" data-id="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-bold">Edit</button>
+            <button type="button" data-action="admin-delete" data-id="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 font-bold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+      const header = 'Hanzi,Pinyin,Terjemahan,Level_HSK\n';
+      const rows = vocabList.map(v =>
+        [v.hanzi, v.pinyin, v.meaning, v.category]
+          .map(field => `"${String(field).replace(/"/g, '""')}"`)
+          .join(',')
+      ).join('\n');
+      triggerDownload('\uFEFF' + header + rows, 'Kosakata_HSK_1_4.csv', 'text/csv;charset=utf-8;');
+      showToast('📥 File CSV berhasil diunduh!', 'success');
+    }
+
+    function exportJSON() {
+      triggerDownload(JSON.stringify(vocabList, null, 2), 'Backup_Kosakata_HSK_1_4.json', 'application/json');
+      showToast('📥 Backup JSON berhasil diunduh!', 'success');
+    }
+
+    // =========================================================================
+    // 11B. PROGRESSIVE WEB APP (PWA) MANIFEST, LOGO PUTIH-CYAN "HSK", SW
+    // =========================================================================
+    function generatePwaIconDataUrl(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+
+      const radius = Math.round(size * 0.22);
+      ctx.beginPath();
+      ctx.moveTo(radius, 0);
+      ctx.lineTo(size - radius, 0);
+      ctx.quadraticCurveTo(size, 0, size, radius);
+      ctx.lineTo(size, size - radius);
+      ctx.quadraticCurveTo(size, size, size - radius, size);
+      ctx.lineTo(radius, size);
+      ctx.quadraticCurveTo(0, size, 0, size - radius);
+      ctx.lineTo(0, radius);
+      ctx.quadraticCurveTo(0, 0, radius, 0);
+      ctx.closePath();
+      ctx.clip();
+
+      // Latar belakang putih bersih (#ffffff)
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      // Bingkai gradien cyan (#06b6d4 ke #0891b2)
+      const borderGrad = ctx.createLinearGradient(0, 0, size, size);
+      borderGrad.addColorStop(0, '#22d3ee');
+      borderGrad.addColorStop(0.5, '#06b6d4');
+      borderGrad.addColorStop(1, '#0891b2');
+
+      const strokeW = Math.max(8, Math.round(size * 0.065));
+      const inset = strokeW / 2;
+      const innerR = Math.max(8, radius - inset);
+
+      ctx.strokeStyle = borderGrad;
+      ctx.lineWidth = strokeW;
+      ctx.beginPath();
+      ctx.moveTo(inset + innerR, inset);
+      ctx.lineTo(size - inset - innerR, inset);
+      ctx.quadraticCurveTo(size - inset, inset, size - inset, inset + innerR);
+      ctx.lineTo(size - inset, size - inset - innerR);
+      ctx.quadraticCurveTo(size - inset, size - inset, size - inset - innerR, size - inset);
+      ctx.lineTo(inset + innerR, size - inset);
+      ctx.quadraticCurveTo(inset, size - inset, inset, size - inset - innerR);
+      ctx.lineTo(inset, inset + innerR);
+      ctx.quadraticCurveTo(inset, inset, inset + innerR, inset);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Teks tebal "HSK" berwarna cyan (#0891b2) presisi di tengah
+      ctx.fillStyle = '#0891b2';
+      ctx.font = `900 ${Math.round(size * 0.34)}px Inter, Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('HSK', size * 0.5, size * 0.52);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function isAppRunningStandalone() {
+      try {
+        return (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updatePwaInstallVisibility() {
+      const headerBtn = document.getElementById('btnPwaInstallHeader');
+      const bannerEl = document.getElementById('pwaInstallBanner');
+      const standalone = isAppRunningStandalone();
+
+      if (standalone) {
+        if (headerBtn) headerBtn.classList.add('hidden');
+        if (bannerEl) bannerEl.classList.add('hidden');
+        return;
+      }
+
+      if (headerBtn) headerBtn.classList.remove('hidden');
+
+      let dismissed = false;
+      try {
+        dismissed = sessionStorage.getItem(LS_PWA_DISMISSED_KEY) === '1';
+      } catch (e) {}
+
+      if (bannerEl) {
+        bannerEl.classList.toggle('hidden', dismissed);
+      }
+    }
+
+    function dismissPwaBanner() {
+      try {
+        sessionStorage.setItem(LS_PWA_DISMISSED_KEY, '1');
+      } catch (e) {}
+      const bannerEl = document.getElementById('pwaInstallBanner');
+      if (bannerEl) bannerEl.classList.add('hidden');
+    }
+
+    function setupDynamicPwaManifestAndIcons() {
+      try {
+        const icon192 = generatePwaIconDataUrl(192);
+        const icon512 = generatePwaIconDataUrl(512);
+
+        const appleIconLink = document.getElementById('pwa-apple-icon');
+        if (appleIconLink && icon192) appleIconLink.href = icon192;
+
+        const faviconLink = document.getElementById('pwa-favicon');
+        if (faviconLink && icon192) faviconLink.href = icon192;
+
+        const currentHref = window.location.href.split('#')[0];
+        const isHttp = currentHref.startsWith('http://') || currentHref.startsWith('https://');
+        const startUrl = isHttp ? currentHref : './';
+
+        const manifestObj = {
+          name: 'Kosakata HSK',
+          short_name: 'Kosakata HSK',
+          description: 'Kamus & Latihan Kosakata Bahasa Mandarin HSK 1–4 Lengkap dengan Audio',
+          start_url: startUrl,
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          theme_color: '#06b6d4',
+          background_color: '#ffffff',
+          icons: [
+            {
+              src: icon192,
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any maskable'
+            },
+            {
+              src: icon512,
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], {
+          type: 'application/manifest+json'
+        });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById('pwa-manifest');
+        if (manifestLink) manifestLink.href = manifestUrl;
+      } catch (e) {}
+    }
+
+    async function registerOptionalServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      if (!window.location.protocol.startsWith('http')) return;
+
+      try {
+        const res = await fetch('./sw.js', { method: 'HEAD', cache: 'no-store' });
+        if (res && res.ok) {
+          await navigator.serviceWorker.register('./sw.js');
+        }
+      } catch (e) {}
+    }
+
+    function openPwaGuideModal() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      const isAndroid = /Android/i.test(ua);
+      const isWebView = /wv\)|WebView|Instagram|FBAN|FBAV|Line/i.test(ua) || window.self !== window.top;
+
+      const badgeEl = document.getElementById('pwaPlatformBadge');
+      const stepsEl = document.getElementById('pwaGuideSteps');
+      if (!stepsEl) return;
+
+      if (isIOS) {
+        if (badgeEl) badgeEl.textContent = 'Panduan untuk iPhone / iPad (Safari)';
+        stepsEl.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">1</span>
+            <p>Buka halaman ini di <strong>Safari</strong>, lalu ketuk ikon <strong>Share (⬆️)</strong> di bilah bawah layar.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">2</span>
+            <p>Gulir ke bawah dan pilih <strong>"Add to Home Screen" (Tambahkan ke Layar Utama)</strong>, lalu ketuk <strong>Add</strong>.</p>
+          </div>
+        `;
+      } else if (isAndroid && !isWebView) {
+        if (badgeEl) badgeEl.textContent = 'Panduan untuk HP Android (Google Chrome)';
+        stepsEl.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">1</span>
+            <p>Ketuk tombol menu <strong>titik tiga (⋮)</strong> di pojok kanan atas browser Chrome.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">2</span>
+            <p>Pilih <strong>"Install app" (Pasang aplikasi)</strong> atau <strong>"Add to Home screen"</strong> untuk memasang ikon <strong>Kosakata HSK</strong>.</p>
+          </div>
+        `;
+      } else if (isWebView) {
+        if (badgeEl) badgeEl.textContent = 'Buka di Browser Utama (Chrome / Safari)';
+        stepsEl.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">1</span>
+            <p>Kamu sedang membuka halaman ini di dalam pratinjau/aplikasi. Buka link website di <strong>Google Chrome</strong> atau <strong>Safari</strong>.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">2</span>
+            <p>Setelah terbuka di Chrome/Safari, tekan tombol <strong>"Pasang Aplikasi (PWA)"</strong> atau menu browser <strong>Install App / Add to Home Screen</strong>.</p>
+          </div>
+        `;
+      } else {
+        if (badgeEl) badgeEl.textContent = 'Panduan untuk Laptop / PC (Chrome / Edge)';
+        stepsEl.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">1</span>
+            <p>Klik ikon <strong>Install (⊕ / 🖥️)</strong> di sisi kanan bilah alamat (URL bar) browser Chrome atau Edge.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">2</span>
+            <p>Atau buka menu <strong>(⋮) → Cast, save, and share → Install page as app</strong>.</p>
+          </div>
+        `;
+      }
+
+      document.getElementById('pwa-modal')?.classList.remove('hidden');
+    }
+
+    function closePwaGuideModal() {
+      document.getElementById('pwa-modal')?.classList.add('hidden');
+    }
+
+    async function handlePwaInstallClick() {
+      if (deferredPwaPrompt) {
+        try {
+          deferredPwaPrompt.prompt();
+          const choice = await deferredPwaPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            showToast('📲 Aplikasi Kosakata HSK sedang dipasang!', 'success');
+            deferredPwaPrompt = null;
+            updatePwaInstallVisibility();
+            return;
+          }
+        } catch (e) {}
+      }
+      openPwaGuideModal();
+    }
+
+    function downloadServiceWorkerFile() {
+      const swCode = `// Service Worker PWA — Kosakata HSK (HSK 1–4)
+const CACHE_NAME = 'kosakata-hsk-pwa-v1';
+const CORE_ASSETS = ['./', './index.html'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = event.request.url;
+  if (url.includes('translate_tts') || url.includes('dictvoice') || url.includes('gettts') || url.includes('firestore.googleapis.com')) {
+    return;
+  }
+  event.respondWith(
+    fetch(event.request)
+      .then((networkRes) => {
+        if (networkRes && networkRes.status === 200) {
+          const clone = networkRes.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        }
+        return networkRes;
+      })
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+  );
+});
+`;
+      triggerDownload(swCode, 'sw.js', 'application/javascript;charset=utf-8;');
+      showToast('⚙️ File sw.js diunduh! Simpan satu folder dengan index.html', 'success');
+    }
+
+    function initPwaFeatures() {
+      setupDynamicPwaManifestAndIcons();
+      updatePwaInstallVisibility();
+      registerOptionalServiceWorker();
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPwaPrompt = e;
+        updatePwaInstallVisibility();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPwaPrompt = null;
+        updatePwaInstallVisibility();
+        closePwaGuideModal();
+        showToast('✅ Kosakata HSK berhasil dipasang ke layar utama!', 'success');
+      });
+    }
+
+    function handleImportJSONFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            showToast('❌ Format file JSON tidak valid', 'error');
+            return;
+          }
+          const validItems = parsed
+            .filter(it => it && it.hanzi && it.meaning)
+            .map((it, idx) => ({
+              id: it.id || `imp_${Date.now()}_${idx}`,
+              hanzi: String(it.hanzi).trim(),
+              pinyin: String(it.pinyin || '').trim(),
+              meaning: String(it.meaning).trim(),
+              category: String(it.category || 'HSK 1').trim(),
+              createdAt: it.createdAt || null,
+              order: typeof it.order === 'number' ? it.order : idx + 1
+            }));
+
+          if (validItems.length === 0) {
+            showToast('❌ Tidak ada item kosakata yang valid di JSON', 'error');
+            return;
+          }
+
+          vocabList = validItems;
+          saveLocalVocab();
+          refreshAllViews();
+          renderAdminList();
+          showToast(`📤 Berhasil mengimpor ${validItems.length} kosakata!`, 'success');
+        } catch (err) {
+          showToast('❌ Gagal membaca file JSON', 'error');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 12. EVENT DELEGATION TERPUSAT (AMAN DARI KARAKTER KHUSUS / TANDA KUTIP)
+    // =========================================================================
+    function bindEvents() {
+      document.body.addEventListener('click', (e) => {
+        const actionEl = e.target.closest('[data-action]');
+        if (!actionEl) return;
+
+        const action = actionEl.dataset.action;
+
+        switch (action) {
+          // Header & Navigasi
+          case 'toggle-rate':
+            toggleSpeechRate();
+            break;
+          case 'pwa-install-trigger':
+            handlePwaInstallClick();
+            break;
+          case 'pwa-dismiss-banner':
+            dismissPwaBanner();
+            break;
+          case 'pwa-close-modal':
+            closePwaGuideModal();
+            break;
+          case 'pwa-download-sw':
+            downloadServiceWorkerFile();
+            break;
+          case 'toggle-theme':
+            toggleTheme();
+            break;
+          case 'open-admin-gate':
+            openAdminGate();
+            break;
+          case 'switch-tab':
+            switchTab(actionEl.dataset.tab);
+            break;
+
+          // Tab Kamus
+          case 'clear-search':
+            clearSearch();
+            break;
+          case 'filter-status':
+            setStatusFilter(actionEl.dataset.status);
+            break;
+          case 'filter-category':
+            setCategoryFilter(actionEl.dataset.cat);
+            break;
+          case 'reset-filters':
+            resetFilters();
+            break;
+          case 'load-more-kamus':
+            loadMoreKamus();
+            break;
+          case 'speak-item': {
+            e.stopPropagation();
+            const item = vocabList.find(v => v.id === actionEl.dataset.id);
+            if (item) speakMandarin(item.hanzi, actionEl);
+            break;
+          }
+          case 'toggle-master':
+            toggleMastery(actionEl.dataset.id);
+            break;
+          case 'open-fullscreen':
+            openFullScreenCard(actionEl.dataset.id);
+            break;
+          case 'open-fullscreen-first':
+            openFullScreenCard(filteredVocab[0] && filteredVocab[0].id);
+            break;
+
+          // Modal Fullscreen
+          case 'fs-close':
+            closeFullScreenCard();
+            break;
+          case 'fs-speak': {
+            const item = vocabList.find(v => v.id === currentFsId);
+            if (item) speakMandarin(item.hanzi, actionEl);
+            break;
+          }
+          case 'fs-prev':
+            navigateFullScreen(-1);
+            break;
+          case 'fs-next':
+            navigateFullScreen(1);
+            break;
+
+          // Tab Flashcard
+          case 'fc-toggle-opt':
+            toggleFcOption(actionEl.dataset.opt);
+            break;
+          case 'fc-shuffle':
+            shuffleFlashcardDeck();
+            break;
+          case 'fc-speak': {
+            e.stopPropagation();
+            const card = fcDeck[fcIndex];
+            if (card) speakMandarin(card.hanzi, actionEl);
+            break;
+          }
+          case 'fc-flip':
+            flipFlashcard();
+            break;
+          case 'fc-rate-forget':
+            rateFlashcard(false);
+            break;
+          case 'fc-rate-master':
+            rateFlashcard(true);
+            break;
+
+          // Tab Kuis
+          case 'quiz-dir':
+            selectQuizDir(actionEl.dataset.dir);
+            break;
+          case 'quiz-start':
+            startQuiz();
+            break;
+          case 'quiz-speak': {
+            const current = quizQuestions[quizCurrentIdx];
+            if (current) speakMandarin(current.item.hanzi, actionEl);
+            break;
+          }
+          case 'quiz-answer':
+            submitQuizAnswer(actionEl.dataset.id);
+            break;
+          case 'quiz-retry-wrong':
+            if (quizWrongItems.length > 0) startQuiz([...quizWrongItems]);
+            break;
+          case 'quiz-reset':
+            resetQuizUI();
+            break;
+
+          // Tab Cocokkan
+          case 'match-new':
+            startMatchGame();
+            break;
+          case 'match-pick':
+            selectMatchTile(actionEl.dataset.side, actionEl.dataset.id, actionEl);
+            break;
+
+          // Tab Susun
+          case 'build-speak':
+            if (buildCurrentItem) speakMandarin(buildCurrentItem.hanzi, actionEl);
+            break;
+          case 'build-backspace':
+            buildSelectedIndices.pop();
+            renderBuildUI();
+            break;
+          case 'build-clear':
+            buildSelectedIndices = [];
+            renderBuildUI();
+            break;
+          case 'build-next':
+            nextBuildQuestion();
+            break;
+          case 'build-pick':
+            pickBuildChar(parseInt(actionEl.dataset.idx, 10));
+            break;
+          case 'build-remove':
+            buildSelectedIndices.splice(parseInt(actionEl.dataset.pos, 10), 1);
+            renderBuildUI();
+            break;
+
+          // Modal Admin
+          case 'close-pin-modal':
+            closePinModal();
+            break;
+          case 'verify-pin':
+            verifyAdminPin();
+            break;
+          case 'close-admin-panel':
+            closeAdminPanel();
+            break;
+          case 'admin-subtab':
+            switchAdminSubTab(actionEl.dataset.subtab);
+            break;
+          case 'admin-cancel-edit':
+            resetVocabForm();
+            break;
+          case 'admin-save-firebase':
+            handleSaveFirebaseConfig();
+            break;
+          case 'admin-reset-firebase':
+            handleResetFirebaseConfig();
+            break;
+          case 'admin-upload-batch':
+            uploadAllLocalToFirestore();
+            break;
+          case 'admin-export-csv':
+            exportCSV();
+            break;
+          case 'admin-export-json':
+            exportJSON();
+            break;
+          case 'admin-import-json-btn':
+            document.getElementById('importJsonFileInput')?.click();
+            break;
+          case 'admin-reset-default':
+            resetDefaultVocab();
+            break;
+          case 'admin-change-pin':
+            changeAdminPin();
+            break;
+          case 'admin-edit':
+            editVocabFromAdmin(actionEl.dataset.id);
+            break;
+          case 'admin-delete':
+            deleteVocabFromAdmin(actionEl.dataset.id);
+            break;
+        }
+      });
+
+      document.body.addEventListener('input', (e) => {
+        if (e.target.id === 'searchInput') {
+          currentDisplayLimit = PAGE_SIZE;
+          renderKamus();
+        } else if (e.target.id === 'adminSearchInput') {
+          renderAdminList();
+        }
+      });
+
+      document.body.addEventListener('change', (e) => {
+        if (e.target.id === 'fcCategorySelect' || e.target.id === 'fcFilterSelect') {
+          initFlashcardDeck();
+        } else if (e.target.id === 'matchCategorySelect') {
+          startMatchGame();
+        } else if (e.target.id === 'buildCategorySelect') {
+          nextBuildQuestion();
+        } else if (e.target.id === 'importJsonFileInput') {
+          handleImportJSONFile(e);
+        }
+      });
+
+      document.getElementById('vocabForm')?.addEventListener('submit', handleSaveVocabForm);
+      document.getElementById('adminPinInput')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') verifyAdminPin();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (appSettings.activeTab === 'flashcard' && e.code === 'Space' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          flipFlashcard();
+        }
+      });
+    }
+
+    function refreshAllViews() {
+      try { populateCategoryDropdowns(); } catch (err) { console.error(err); }
+      try { updateGlobalProgressUI(); } catch (err) { console.error(err); }
+      try { renderCategoryPills(); } catch (err) { console.error(err); }
+      try { updateStatusPillsUI(); } catch (err) { console.error(err); }
+      try { renderKamus(); } catch (err) { console.error(err); }
+    }
+
+    function bootstrapApp() {
+      bindEvents();
+
+      try { loadLocalState(); } catch (err) { console.error(err); }
+      try { applyTheme(); } catch (err) { console.error(err); }
+
+      const savedRate = [0.7, 1.0, 1.2].includes(Number(appSettings.speechRate)) ? Number(appSettings.speechRate) : 1.0;
+      appSettings.speechRate = savedRate;
+      const rateLabel = document.getElementById('speechRateLabel');
+      if (rateLabel) rateLabel.textContent = `${savedRate.toFixed(1)}x`;
+
+      try { selectQuizDir('hanzi-to-id'); } catch (err) { console.error(err); }
+      refreshAllViews();
+      try { switchTab(appSettings.activeTab || 'kamus'); } catch (err) { console.error(err); }
+
+      try { initCloudSync(); } catch (err) { console.error(err); }
+      try { initPwaFeatures(); } catch (err) { console.error(err); }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+  </script>
+</body>
+</html>
